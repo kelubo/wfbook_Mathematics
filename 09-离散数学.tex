@@ -1,0 +1,404 @@
+% =================================================
+% 文件: 离散数学.tex
+% 章节: 数学知识 - 离散数学
+% 版本: v1.0
+% =================================================
+
+\documentclass[12pt,UTF8]{ctexbook}
+
+% 设置纸张信息。
+\input{../Book/common/page}
+
+% 设置字体，并解决显示难检字问题。
+\xeCJKsetup{AutoFallBack=true}
+\setCJKfamilyfont{hei}{SimHei}
+\setCJKfamilyfont{kai}{KaiTi}
+
+% 目录 chapter 级别加点（.）。
+\usepackage{titletoc}
+\titlecontents{chapter}[0pt]{\vspace{3mm}\bf\addvspace{2pt}\filright}{\contentspush{\thecontentslabel\hspace{0.8em}}}{}{\titlerule*[8pt]{.}\contentspage}
+
+% 支持目录点击跳转
+\usepackage[colorlinks,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+
+% 设置 part 和 chapter 标题格式。
+\ctexset{
+	part/name= {第,卷},
+	part/number={\chinese{part}},
+	chapter/name={第,章},
+	chapter/number={\arabic{chapter}}
+}
+
+% 图片相关设置。
+\usepackage{graphicx}
+\graphicspath{{Images/}}
+
+% 注脚每页重新编号，避免编号过大。
+\usepackage[perpage]{footmisc}
+
+% 列表格式支持，列表项向右偏移。
+\usepackage{enumitem}
+
+% 代码块设置（带边框和行号）
+\usepackage{listings}
+\usepackage{xcolor}
+\lstset{
+    frame=single,
+    numbers=left,
+    basicstyle=\ttfamily\small,
+    breaklines=true,
+    numberstyle=\tiny\color{gray},
+    xleftmargin=2em,
+    framexleftmargin=1.5em,
+    framerule=0.4pt,
+    backgroundcolor=\color{gray!5},
+    showspaces=false,
+    showstringspaces=false
+}
+
+% 设置段落间距
+\setlength{\parskip}{0.8em plus 0.2em minus 0.1em}
+
+% 表格设置
+\usepackage{multirow}
+
+% 数学公式支持
+\usepackage{amsmath,amssymb}
+
+\title{\heiti\zihao{0} 离散数学}
+\author{WangFei}
+\date{\today}
+
+\begin{document}
+
+\maketitle
+\tableofcontents
+
+\frontmatter
+\chapter{前言}
+
+离散数学是研究离散结构的数学分支，是计算机科学的数学基础。本章将介绍大学阶段的离散数学知识，包括集合论、数理逻辑、图论、组合数学等核心内容。
+
+通过学习本章，您将掌握：
+\begin{itemize}[leftmargin=2cm]
+    \item 集合论的基本概念和运算
+    \item 数理逻辑的命题和谓词逻辑
+    \item 图论的基本概念和算法
+    \item 组合数学的计数方法
+    \item 递推关系和生成函数
+\end{itemize}
+
+\mainmatter
+
+\part{集合论}
+
+\chapter{集合的概念}
+\label{chap:set_concept}
+
+\section{集合的定义}
+
+集合是由一些确定的、不同的对象组成的整体。
+
+\begin{itemize}[leftmargin=2cm]
+    \item \textbf{元素}：集合中的对象
+    \item \textbf{表示方法}：列举法、描述法
+    \item \textbf{常用集合}：$\mathbb{N}$（自然数集）、$\mathbb{Z}$（整数集）、$\mathbb{Q}$（有理数集）、$\mathbb{R}$（实数集）
+\end{itemize}
+
+\section{集合的关系}
+
+\begin{table}[htbp]
+    \centering
+    \caption{集合的关系}
+    \begin{tabular}{|p{3cm}|p{8cm}|}
+        \hline
+        \textbf{关系} & \textbf{定义} \\
+        \hline
+        子集 & 若 $A$ 的每个元素都是 $B$ 的元素，则 $A \subseteq B$ \\
+        \hline
+        真子集 & $A \subseteq B$ 且 $A \neq B$，记为 $A \subset B$ \\
+        \hline
+        相等 & $A \subseteq B$ 且 $B \subseteq A$，记为 $A = B$ \\
+        \hline
+        空集 & 不含任何元素的集合，记为 $\emptyset$ \\
+        \hline
+    \end{tabular}
+\end{table}
+
+\section{集合的运算}
+
+\begin{align*}
+\text{并集} &: A \cup B = \{x \mid x \in A \text{或} x \in B\} \\
+\text{交集} &: A \cap B = \{x \mid x \in A \text{且} x \in B\} \\
+\text{差集} &: A - B = \{x \mid x \in A \text{且} x \notin B\} \\
+\text{补集} &: \overline{A} = \{x \mid x \notin A\} \\
+\text{对称差} &: A \oplus B = (A - B) \cup (B - A)
+\end{align*}
+
+\section{集合的基数}
+
+集合中元素的个数称为基数，记为 $|A|$。
+
+包含排斥原理：$|A \cup B| = |A| + |B| - |A \cap B|$
+
+\chapter{关系与函数}
+\label{chap:relations_functions}
+
+\section{关系的定义}
+
+集合 $A$ 到集合 $B$ 的关系 $R$ 是 $A \times B$ 的子集：
+
+$$R \subseteq A \times B$$
+
+若 $(a, b) \in R$，记为 $aRb$。
+
+\section{关系的性质}
+
+\begin{table}[htbp]
+    \centering
+    \caption{关系的性质}
+    \begin{tabular}{|p{3cm}|p{8cm}|}
+        \hline
+        \textbf{性质} & \textbf{定义} \\
+        \hline
+        自反性 & 对任意 $a \in A$，有 $aRa$ \\
+        \hline
+        对称性 & 若 $aRb$，则 $bRa$ \\
+        \hline
+        传递性 & 若 $aRb$ 且 $bRc$，则 $aRc$ \\
+        \hline
+        反自反性 & 对任意 $a \in A$，有 $a \not R a$ \\
+        \hline
+        反对称性 & 若 $aRb$ 且 $bRa$，则 $a = b$ \\
+        \hline
+    \end{tabular}
+\end{table}
+
+\section{等价关系}
+
+满足自反性、对称性和传递性的关系称为等价关系。
+
+等价类：$[a]_R = \{x \mid xRa\}$
+
+\section{函数}
+
+函数 $f: A \to B$ 是一种特殊的关系，满足：对任意 $a \in A$，存在唯一的 $b \in B$ 使得 $(a, b) \in f$。
+
+\begin{itemize}[leftmargin=2cm]
+    \item \textbf{单射}：若 $f(a_1) = f(a_2)$，则 $a_1 = a_2$
+    \item \textbf{满射}：对任意 $b \in B$，存在 $a \in A$ 使得 $f(a) = b$
+    \item \textbf{双射}：既是单射又是满射
+\end{itemize}
+
+\part{数理逻辑}
+
+\chapter{命题逻辑}
+\label{chap:propositional_logic}
+
+\section{命题}
+
+命题是具有确定真值的陈述句。
+
+\begin{itemize}[leftmargin=2cm]
+    \item \textbf{原子命题}：不能再分解的命题
+    \item \textbf{复合命题}：由原子命题通过联结词组成的命题
+\end{itemize}
+
+\section{联结词}
+
+\begin{table}[htbp]
+    \centering
+    \caption{常用联结词}
+    \begin{tabular}{|p{2cm}|p{2cm}|p{6cm}|}
+        \hline
+        \textbf{联结词} & \textbf{符号} & \textbf{含义} \\
+        \hline
+        否定 & $\neg$ & 非 \\
+        \hline
+        合取 & $\land$ & 且 \\
+        \hline
+        析取 & $\lor$ & 或 \\
+        \hline
+        蕴含 & $\rightarrow$ & 如果...那么... \\
+        \hline
+        等价 & $\leftrightarrow$ & 当且仅当 \\
+        \hline
+    \end{tabular}
+\end{table}
+
+\section{真值表}
+
+列出命题公式在所有赋值下的真值。
+
+\begin{example}
+求 $(P \land Q) \rightarrow R$ 的真值表。
+解：
+\begin{table}[htbp]
+    \centering
+    \begin{tabular}{|c|c|c|c|c|}
+        \hline
+        $P$ & $Q$ & $R$ & $P \land Q$ & $(P \land Q) \rightarrow R$ \\
+        \hline
+        T & T & T & T & T \\
+        \hline
+        T & T & F & T & F \\
+        \hline
+        T & F & T & F & T \\
+        \hline
+        T & F & F & F & T \\
+        \hline
+        F & T & T & F & T \\
+        \hline
+        F & T & F & F & T \\
+        \hline
+        F & F & T & F & T \\
+        \hline
+        F & F & F & F & T \\
+        \hline
+    \end{tabular}
+\end{table}
+\end{example}
+
+\section{命题公式的分类}
+
+\begin{itemize}[leftmargin=2cm]
+    \item \textbf{永真式}：所有赋值都为真
+    \item \textbf{永假式}：所有赋值都为假
+    \item \textbf{可满足式}：存在赋值为真
+\end{itemize}
+
+\chapter{谓词逻辑}
+\label{chap:predicate_logic}
+
+\section{谓词}
+
+谓词描述个体的性质或个体之间的关系。
+
+全称量词：$\forall x P(x)$（对所有 $x$，$P(x)$ 为真）
+
+存在量词：$\exists x P(x)$（存在 $x$，使得 $P(x)$ 为真）
+
+\section{谓词公式的解释}
+
+给定个体域、谓词和函数的定义，确定谓词公式的真值。
+
+\section{谓词逻辑的推理}
+
+常用推理规则：
+
+\begin{itemize}[leftmargin=2cm]
+    \item 全称量词消去规则（UI）
+    \item 全称量词引入规则（UG）
+    \item 存在量词消去规则（EI）
+    \item 存在量词引入规则（EG）
+\end{itemize}
+
+\part{图论}
+
+\chapter{图的概念}
+\label{chap:graph_concept}
+
+\section{图的定义}
+
+图 $G = (V, E)$，其中 $V$ 是顶点集，$E$ 是边集。
+
+\begin{itemize}[leftmargin=2cm]
+    \item \textbf{无向图}：边没有方向
+    \item \textbf{有向图}：边有方向
+    \item \textbf{简单图}：无环、无重边
+    \item \textbf{完全图}：任意两个顶点之间都有边
+\end{itemize}
+
+\section{图的基本概念}
+
+\begin{align*}
+\text{度数} &: \text{顶点关联的边数} \\
+\text{路径} &: \text{顶点的序列} \\
+\text{回路} &: \text{起点和终点相同的路径} \\
+\text{连通图} &: \text{任意两个顶点之间都有路径} \\
+\text{树} &: \text{连通且无回路的图}
+\end{align*}
+
+\chapter{图的算法}
+\label{chap:graph_algorithms}
+
+\section{最短路径算法}
+
+\subsection{Dijkstra算法}
+
+用于计算从一个顶点到其他所有顶点的最短路径。
+
+时间复杂度：$O(n^2)$
+
+\subsection{Floyd算法}
+
+用于计算所有顶点之间的最短路径。
+
+时间复杂度：$O(n^3)$
+
+\section{最小生成树}
+
+\subsection{Prim算法}
+
+从一个顶点开始，逐步添加边，保持生成树的性质。
+
+时间复杂度：$O(n^2)$
+
+\subsection{Kruskal算法}
+
+按边的权重从小到大排序，依次添加边，避免形成回路。
+
+时间复杂度：$O(m \log m)$
+
+\part{组合数学}
+
+\chapter{排列与组合}
+\label{chap:permutations_combinations}
+
+\section{排列}
+
+从 $n$ 个元素中取 $k$ 个元素的排列数：
+
+$$P(n, k) = \frac{n!}{(n-k)!}$$
+
+全排列：$P(n, n) = n!$
+
+\section{组合}
+
+从 $n$ 个元素中取 $k$ 个元素的组合数：
+
+$$C(n, k) = \frac{n!}{k!(n-k)!}$$
+
+性质：$C(n, k) = C(n, n-k)$
+
+\section{二项式定理}
+
+$$(a + b)^n = \sum_{k=0}^{n} C(n, k) a^{n-k} b^k$$
+
+\chapter{递推关系}
+\label{chap:recurrence_relations}
+
+\section{线性递推关系}
+
+形如 $a_n = c_1 a_{n-1} + c_2 a_{n-2} + \dots + c_k a_{n-k}$ 的递推关系。
+
+特征方程法：解特征方程 $r^k - c_1 r^{k-1} - \dots - c_k = 0$
+
+\begin{example}
+求解斐波那契数列 $F_n = F_{n-1} + F_{n-2}$，$F_0 = 0$，$F_1 = 1$。
+解：特征方程为 $r^2 - r - 1 = 0$，解得 $r = \frac{1 \pm \sqrt{5}}{2}$
+通解：$F_n = A \left(\frac{1+\sqrt{5}}{2}\right)^n + B \left(\frac{1-\sqrt{5}}{2}\right)^n$
+代入初始条件：$F_n = \frac{1}{\sqrt{5}} \left(\left(\frac{1+\sqrt{5}}{2}\right)^n - \left(\frac{1-\sqrt{5}}{2}\right)^n\right)$
+\end{example}
+
+\section{生成函数}
+
+生成函数是一种将数列表示为幂级数的方法。
+
+$$G(x) = \sum_{n=0}^{\infty} a_n x^n$$
+
+生成函数可以用于求解递推关系和计数问题。
+
+\backmatter
+
+\end{document}

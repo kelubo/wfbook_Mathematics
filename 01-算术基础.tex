@@ -1,0 +1,497 @@
+% =================================================
+% 文件: 算术基础.tex
+% 章节: 数学知识 - 算术基础
+% 版本: v1.0
+% =================================================
+
+\documentclass[12pt,UTF8]{ctexbook}
+
+% 设置纸张信息。
+\input{../Book/common/page}
+
+% 设置字体，并解决显示难检字问题。
+\xeCJKsetup{AutoFallBack=true}
+\setCJKfamilyfont{hei}{SimHei}
+\setCJKfamilyfont{kai}{KaiTi}
+
+% 目录 chapter 级别加点（.）。
+\usepackage{titletoc}
+\titlecontents{chapter}[0pt]{\vspace{3mm}\bf\addvspace{2pt}\filright}{\contentspush{\thecontentslabel\hspace{0.8em}}}{}{\titlerule*[8pt]{.}\contentspage}
+
+% 支持目录点击跳转
+\usepackage[colorlinks,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+
+% 设置 part 和 chapter 标题格式。
+\ctexset{
+	part/name= {第,卷},
+	part/number={\chinese{part}},
+	chapter/name={第,章},
+	chapter/number={\arabic{chapter}}
+}
+
+% 图片相关设置。
+\usepackage{graphicx}
+\graphicspath{{Images/}}
+
+% 注脚每页重新编号，避免编号过大。
+\usepackage[perpage]{footmisc}
+
+% 列表格式支持，列表项向右偏移。
+\usepackage{enumitem}
+
+% 代码块设置（带边框和行号）
+\usepackage{listings}
+\usepackage{xcolor}
+\lstset{
+    frame=single,
+    numbers=left,
+    basicstyle=\ttfamily\small,
+    breaklines=true,
+    numberstyle=\tiny\color{gray},
+    xleftmargin=2em,
+    framexleftmargin=1.5em,
+    framerule=0.4pt,
+    backgroundcolor=\color{gray!5},
+    showspaces=false,
+    showstringspaces=false
+}
+
+% 设置段落间距
+\setlength{\parskip}{0.8em plus 0.2em minus 0.1em}
+
+% 表格设置
+\usepackage{multirow}
+
+% 数学公式支持
+\usepackage{amsmath,amssymb}
+
+\title{\heiti\zihao{0} 算术基础}
+\author{WangFei}
+\date{\today}
+
+\begin{document}
+
+\maketitle
+\tableofcontents
+
+\frontmatter
+\chapter{前言}
+
+算术是数学的基础，是我们学习数学的第一步。本章将系统介绍小学阶段的算术知识，包括数字认知、四则运算、分数、小数等核心概念。
+
+通过学习本章，您将掌握：
+\begin{itemize}[leftmargin=2cm]
+    \item 数字的认识和表示方法
+    \item 加减法的运算规则
+    \item 乘除法的运算规则
+    \item 分数和小数的概念及运算
+    \item 简单的应用题解决方法
+\end{itemize}
+
+\mainmatter
+
+\part{数字与运算}
+
+\chapter{数字的认识}
+\label{chap:number_recognition}
+
+\section{自然数}
+
+自然数是最基本的数字，从0开始，依次是0, 1, 2, 3, ...
+
+\begin{itemize}[leftmargin=2cm]
+    \item \textbf{基数}：表示物体数量的数字，如"3个苹果"中的3
+    \item \textbf{序数}：表示物体顺序的数字，如"第3名"中的3
+    \item \textbf{数位}：个位、十位、百位、千位等
+\end{itemize}
+
+\section{数位与进制}
+
+\subsection{十进制}
+
+我们常用的是十进制，每满10进1：
+
+\begin{table}[htbp]
+    \centering
+    \caption{数位对照表}
+    \begin{tabular}{|p{3cm}|p{3cm}|p{5cm}|}
+        \hline
+        \textbf{数位} & \textbf{名称} & \textbf{示例} \\
+        \hline
+        个位 & 个 & 123中的3，表示3个1 \\
+        \hline
+        十位 & 十 & 123中的2，表示2个10 \\
+        \hline
+        百位 & 百 & 123中的1，表示1个100 \\
+        \hline
+        千位 & 千 & 1000，表示1个1000 \\
+        \hline
+        万位 & 万 & 10000，表示1个10000 \\
+        \hline
+    \end{tabular}
+\end{table}
+
+\subsection{其他进制}
+
+\begin{itemize}[leftmargin=2cm]
+    \item \textbf{二进制}：计算机使用，满2进1，只有0和1
+    \item \textbf{八进制}：满8进1
+    \item \textbf{十六进制}：满16进1，使用0-9和A-F
+\end{itemize}
+
+\section{大数的认识}
+
+\begin{align*}
+10^3 &= 1000 \quad \text{（千）} \\
+10^4 &= 10000 \quad \text{（万）} \\
+10^8 &= 100000000 \quad \text{（亿）} \\
+10^{12} &= 1000000000000 \quad \text{（兆）} \\
+\end{align*}
+
+\chapter{加法与减法}
+\label{chap:addition_subtraction}
+
+\section{加法}
+
+加法是将两个或多个数合并成一个数的运算。
+
+$$a + b = c$$
+
+其中 $a$ 和 $b$ 是加数，$c$ 是和。
+
+\subsection{加法运算定律}
+
+\begin{itemize}[leftmargin=2cm]
+    \item \textbf{交换律}：$a + b = b + a$
+    \item \textbf{结合律}：$(a + b) + c = a + (b + c)$
+\end{itemize}
+
+\subsection{进位加法}
+
+当两个数字相加超过10时，需要向高位进位：
+
+\begin{lstlisting}
+  28
++ 15
+----
+  43
+  ↑
+  个位：8+5=13，写3进1
+  十位：2+1+1=4
+\end{lstlisting}
+
+\section{减法}
+
+减法是从一个数中减去另一个数的运算。
+
+$$a - b = c$$
+
+其中 $a$ 是被减数，$b$ 是减数，$c$ 是差。
+
+\subsection{退位减法}
+
+当被减数的某一位小于减数时，需要从高位借1：
+
+\begin{lstlisting}
+  42
+- 17
+----
+  25
+  ↑
+  个位：2不够减7，从十位借1，变成12-7=5
+  十位：4借走1剩3，3-1=2
+\end{lstlisting}
+
+\section{加减法应用题}
+
+\begin{example}
+小明有5个苹果，妈妈又给了他3个，小明现在有几个苹果？
+解：5 + 3 = 8（个）
+答：小明现在有8个苹果。
+\end{example}
+
+\begin{example}
+书架上有12本书，借出去5本，还剩几本？
+解：12 - 5 = 7（本）
+答：还剩7本书。
+\end{example}
+
+\chapter{乘法与除法}
+\label{chap:multiplication_division}
+
+\section{乘法}
+
+乘法是求几个相同加数和的简便运算。
+
+$$a \times b = c$$
+
+其中 $a$ 和 $b$ 是因数，$c$ 是积。
+
+\subsection{乘法口诀}
+
+九九乘法口诀是学习乘法的基础：
+
+\begin{table}[htbp]
+    \centering
+    \caption{九九乘法口诀表（部分）}
+    \begin{tabular}{|c|c|c|c|c|c|c|c|c|c|}
+        \hline
+        × & 1 & 2 & 3 & 4 & 5 & 6 & 7 & 8 & 9 \\
+        \hline
+        1 & 1 & 2 & 3 & 4 & 5 & 6 & 7 & 8 & 9 \\
+        \hline
+        2 & 2 & 4 & 6 & 8 & 10 & 12 & 14 & 16 & 18 \\
+        \hline
+        3 & 3 & 6 & 9 & 12 & 15 & 18 & 21 & 24 & 27 \\
+        \hline
+        4 & 4 & 8 & 12 & 16 & 20 & 24 & 28 & 32 & 36 \\
+        \hline
+        5 & 5 & 10 & 15 & 20 & 25 & 30 & 35 & 40 & 45 \\
+        \hline
+    \end{tabular}
+\end{table}
+
+\subsection{乘法运算定律}
+
+\begin{itemize}[leftmargin=2cm]
+    \item \textbf{交换律}：$a \times b = b \times a$
+    \item \textbf{结合律}：$(a \times b) \times c = a \times (b \times c)$
+    \item \textbf{分配律}：$a \times (b + c) = a \times b + a \times c$
+\end{itemize}
+
+\section{除法}
+
+除法是乘法的逆运算，已知两个因数的积和其中一个因数，求另一个因数。
+
+$$a \div b = c$$
+
+其中 $a$ 是被除数，$b$ 是除数，$c$ 是商。
+
+注意：除数不能为0。
+
+\subsection{有余数的除法}
+
+当被除数不能被整除时，会产生余数：
+
+$$a = b \times c + r$$
+
+其中 $0 \leq r < b$，$r$ 是余数。
+
+\begin{lstlisting}
+  17 ÷ 5 = 3 ... 2
+  即：17 = 5 × 3 + 2
+\end{lstlisting}
+
+\section{乘除法应用题}
+
+\begin{example}
+每个盒子装6个苹果，4个盒子能装多少个苹果？
+解：6 × 4 = 24（个）
+答：4个盒子能装24个苹果。
+\end{example}
+
+\begin{example}
+30个苹果，平均分给5个小朋友，每人分几个？
+解：30 ÷ 5 = 6（个）
+答：每人分6个苹果。
+\end{example}
+
+\part{分数与小数}
+
+\chapter{分数}
+\label{chap:fractions}
+
+\section{分数的概念}
+
+分数表示一个整体被分成若干等份后取其中的几份。
+
+$$\frac{a}{b}$$
+
+其中 $a$ 是分子，表示取了几份；$b$ 是分母，表示分成了几份（$b \neq 0$）。
+
+\begin{itemize}[leftmargin=2cm]
+    \item \textbf{真分数}：分子小于分母，如 $\frac{1}{2}, \frac{3}{4}$
+    \item \textbf{假分数}：分子大于或等于分母，如 $\frac{5}{4}, \frac{3}{3}$
+    \item \textbf{带分数}：由整数和真分数组成，如 $1\frac{1}{2}, 2\frac{3}{4}$
+\end{itemize}
+
+\section{分数的基本性质}
+
+分数的分子和分母同时乘以或除以同一个不为0的数，分数大小不变：
+
+$$\frac{a}{b} = \frac{a \times k}{b \times k} = \frac{a \div k}{b \div k} \quad (k \neq 0)$$
+
+\section{约分与通分}
+
+\subsection{约分}
+
+将分数化为最简形式：
+
+$$\frac{8}{12} = \frac{8 \div 4}{12 \div 4} = \frac{2}{3}$$
+
+\subsection{通分}
+
+将两个分数化为同分母：
+
+$$\frac{1}{2} = \frac{1 \times 3}{2 \times 3} = \frac{3}{6}$$
+$$\frac{1}{3} = \frac{1 \times 2}{3 \times 2} = \frac{2}{6}$$
+
+\section{分数的运算}
+
+\subsection{加减法}
+
+同分母分数相加减：
+
+$$\frac{a}{c} + \frac{b}{c} = \frac{a + b}{c}$$
+$$\frac{a}{c} - \frac{b}{c} = \frac{a - b}{c}$$
+
+异分母分数相加减，先通分再计算：
+
+$$\frac{1}{2} + \frac{1}{3} = \frac{3}{6} + \frac{2}{6} = \frac{5}{6}$$
+
+\subsection{乘法}
+
+$$\frac{a}{b} \times \frac{c}{d} = \frac{a \times c}{b \times d}$$
+
+\subsection{除法}
+
+除以一个分数等于乘以它的倒数：
+
+$$\frac{a}{b} \div \frac{c}{d} = \frac{a}{b} \times \frac{d}{c} = \frac{a \times d}{b \times c}$$
+
+\chapter{小数}
+\label{chap:decimals}
+
+\section{小数的概念}
+
+小数是分数的另一种表示形式，分母是10、100、1000等的分数可以表示为小数。
+
+$$0.1 = \frac{1}{10}, \quad 0.01 = \frac{1}{100}, \quad 0.001 = \frac{1}{1000}$$
+
+\begin{itemize}[leftmargin=2cm]
+    \item \textbf{小数点}：整数部分和小数部分的分界点
+    \item \textbf{十分位}：小数点后第一位，表示十分之几
+    \item \textbf{百分位}：小数点后第二位，表示百分之几
+    \item \textbf{千分位}：小数点后第三位，表示千分之几
+\end{itemize}
+
+\section{小数与分数的互化}
+
+\subsection{分数化小数}
+
+$$\frac{1}{2} = 0.5, \quad \frac{3}{4} = 0.75, \quad \frac{1}{3} \approx 0.333$$
+
+\subsection{小数化分数}
+
+$$0.5 = \frac{5}{10} = \frac{1}{2}, \quad 0.25 = \frac{25}{100} = \frac{1}{4}$$
+
+\section{小数的运算}
+
+\subsection{加减法}
+
+对齐小数点，然后按照整数加减法计算：
+
+\begin{lstlisting}
+  3.25
++ 1.80
+------
+  5.05
+\end{lstlisting}
+
+\subsection{乘法}
+
+先按整数乘法计算，再根据两个因数的小数位数确定积的小数位数：
+
+$$2.5 \times 0.4 = 1.00 = 1$$
+
+\subsection{除法}
+
+将除数化为整数，然后按照整数除法计算：
+
+$$1.2 \div 0.3 = 12 \div 3 = 4$$
+
+\part{混合运算与应用题}
+
+\chapter{四则混合运算}
+\label{chap:mixed_operations}
+
+\section{运算顺序}
+
+\begin{itemize}[leftmargin=2cm]
+    \item 先算括号里的
+    \item 先算乘除，后算加减
+    \item 同级运算从左到右
+\end{itemize}
+
+\begin{example}
+计算：$20 - (5 + 3) \times 2$
+解：
+\begin{align*}
+20 - (5 + 3) \times 2 &= 20 - 8 \times 2 \\
+&= 20 - 16 \\
+&= 4
+\end{align*}
+\end{example}
+
+\section{简便运算}
+
+利用运算定律简化计算：
+
+\begin{example}
+计算：$25 \times 44$
+解：
+\begin{align*}
+25 \times 44 &= 25 \times (40 + 4) \\
+&= 25 \times 40 + 25 \times 4 \\
+&= 1000 + 100 \\
+&= 1100
+\end{align*}
+\end{example}
+
+\chapter{应用题综合}
+\label{chap:word_problems}
+
+\section{常见应用题类型}
+
+\begin{table}[htbp]
+    \centering
+    \caption{常见应用题类型}
+    \begin{tabular}{|p{3cm}|p{8cm}|}
+        \hline
+        \textbf{类型} & \textbf{解题思路} \\
+        \hline
+        和差问题 & 大数 = (和 + 差) ÷ 2，小数 = (和 - 差) ÷ 2 \\
+        \hline
+        和倍问题 & 小数 = 和 ÷ (倍数 + 1)，大数 = 小数 × 倍数 \\
+        \hline
+        差倍问题 & 小数 = 差 ÷ (倍数 - 1)，大数 = 小数 × 倍数 \\
+        \hline
+        归一问题 & 先求单一量，再求总量 \\
+        \hline
+        归总问题 & 先求总量，再求单一量 \\
+        \hline
+    \end{tabular}
+\end{table}
+
+\section{解题步骤}
+
+\begin{enumerate}[leftmargin=2cm]
+    \item 理解题意，找出已知条件和所求问题
+    \item 分析数量关系，确定解题思路
+    \item 列出算式，进行计算
+    \item 检验答案是否合理
+\end{enumerate}
+
+\begin{example}
+小明和小红一共有30本书，小明比小红多6本，两人各有多少本书？
+解：这是一个和差问题
+\begin{align*}
+\text{小明的书} &= (30 + 6) \div 2 = 18 \text{本} \\
+\text{小红的书} &= (30 - 6) \div 2 = 12 \text{本}
+\end{align*}
+答：小明有18本书，小红有12本书。
+\end{example}
+
+\backmatter
+
+\end{document}

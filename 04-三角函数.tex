@@ -1,0 +1,449 @@
+% =================================================
+% 文件: 三角函数.tex
+% 章节: 数学知识 - 三角函数
+% 版本: v1.0
+% =================================================
+
+\documentclass[12pt,UTF8]{ctexbook}
+
+% 设置纸张信息。
+\input{../Book/common/page}
+
+% 设置字体，并解决显示难检字问题。
+\xeCJKsetup{AutoFallBack=true}
+\setCJKfamilyfont{hei}{SimHei}
+\setCJKfamilyfont{kai}{KaiTi}
+
+% 目录 chapter 级别加点（.）。
+\usepackage{titletoc}
+\titlecontents{chapter}[0pt]{\vspace{3mm}\bf\addvspace{2pt}\filright}{\contentspush{\thecontentslabel\hspace{0.8em}}}{}{\titlerule*[8pt]{.}\contentspage}
+
+% 支持目录点击跳转
+\usepackage[colorlinks,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+
+% 设置 part 和 chapter 标题格式。
+\ctexset{
+	part/name= {第,卷},
+	part/number={\chinese{part}},
+	chapter/name={第,章},
+	chapter/number={\arabic{chapter}}
+}
+
+% 图片相关设置。
+\usepackage{graphicx}
+\graphicspath{{Images/}}
+
+% 注脚每页重新编号，避免编号过大。
+\usepackage[perpage]{footmisc}
+
+% 列表格式支持，列表项向右偏移。
+\usepackage{enumitem}
+
+% 代码块设置（带边框和行号）
+\usepackage{listings}
+\usepackage{xcolor}
+\lstset{
+    frame=single,
+    numbers=left,
+    basicstyle=\ttfamily\small,
+    breaklines=true,
+    numberstyle=\tiny\color{gray},
+    xleftmargin=2em,
+    framexleftmargin=1.5em,
+    framerule=0.4pt,
+    backgroundcolor=\color{gray!5},
+    showspaces=false,
+    showstringspaces=false
+}
+
+% 设置段落间距
+\setlength{\parskip}{0.8em plus 0.2em minus 0.1em}
+
+% 表格设置
+\usepackage{multirow}
+
+% 数学公式支持
+\usepackage{amsmath,amssymb}
+
+% 几何图形支持
+\usepackage{tikz}
+
+\title{\heiti\zihao{0} 三角函数}
+\author{WangFei}
+\date{\today}
+
+\begin{document}
+
+\maketitle
+\tableofcontents
+
+\frontmatter
+\chapter{前言}
+
+三角函数是高中数学的重要内容，研究三角形中角与边的关系。本章将介绍三角函数的基本概念、性质、公式以及应用。
+
+通过学习本章，您将掌握：
+\begin{itemize}[leftmargin=2cm]
+    \item 三角函数的定义
+    \item 三角函数的图像和性质
+    \item 三角恒等式和公式
+    \item 三角函数的应用
+\end{itemize}
+
+\mainmatter
+
+\part{三角函数的定义}
+
+\chapter{任意角的三角函数}
+\label{chap:trig_definition}
+
+\section{任意角}
+
+\subsection{角的概念推广}
+
+将角的概念推广到任意角，包括正角、负角和零角。
+
+\begin{itemize}[leftmargin=2cm]
+    \item \textbf{正角}：按逆时针方向旋转形成的角
+    \item \textbf{负角}：按顺时针方向旋转形成的角
+    \item \textbf{零角}：没有旋转的角
+\end{itemize}
+
+\subsection{弧度制}
+
+弧度是另一种度量角的单位：
+
+$$1 \text{弧度} = \frac{180^\circ}{\pi}$$
+
+$$\theta \text{弧度} = \frac{\theta \times 180^\circ}{\pi}$$
+
+常用弧度：
+\begin{align*}
+30^\circ &= \frac{\pi}{6} \text{弧度} \\
+45^\circ &= \frac{\pi}{4} \text{弧度} \\
+60^\circ &= \frac{\pi}{3} \text{弧度} \\
+90^\circ &= \frac{\pi}{2} \text{弧度} \\
+180^\circ &= \pi \text{弧度} \\
+360^\circ &= 2\pi \text{弧度}
+\end{align*}
+
+\section{三角函数的定义}
+
+\subsection{单位圆定义}
+
+在单位圆上，对于任意角 $\theta$，设终边上一点 $P(x, y)$，则：
+
+$$\sin\theta = y, \quad \cos\theta = x, \quad \tan\theta = \frac{y}{x} \quad (x \neq 0)$$
+
+\begin{tikzpicture}
+    \draw[->] (-2,0) -- (2,0) node[right] {$x$};
+    \draw[->] (0,-2) -- (0,2) node[above] {$y$};
+    \draw (0,0) circle (1);
+    \draw (0,0) -- (0.8,0.6);
+    \fill (0.8,0.6) circle (2pt);
+    \node at (0.8,0.6) [above right] {$P(x,y)$};
+    \node at (0.4,0.2) {$\theta$};
+\end{tikzpicture}
+
+\subsection{比值定义}
+
+在直角三角形中：
+
+$$\sin A = \frac{\text{对边}}{\text{斜边}}, \quad \cos A = \frac{\text{邻边}}{\text{斜边}}, \quad \tan A = \frac{\text{对边}}{\text{邻边}}$$
+
+\section{三角函数值在各象限的符号}
+
+\begin{table}[htbp]
+    \centering
+    \caption{三角函数值在各象限的符号}
+    \begin{tabular}{|p{2cm}|p{2cm}|p{2cm}|p{2cm}|p{2cm}|}
+        \hline
+        \textbf{象限} & \textbf{$\sin\theta$} & \textbf{$\cos\theta$} & \textbf{$\tan\theta$} & \textbf{记忆口诀} \\
+        \hline
+        I & + & + & + & 全正 \\
+        \hline
+        II & + & - & - & 正弦正 \\
+        \hline
+        III & - & - & + & 正切正 \\
+        \hline
+        IV & - & + & - & 余弦正 \\
+        \hline
+    \end{tabular}
+\end{table}
+
+\section{特殊角的三角函数值}
+
+\begin{table}[htbp]
+    \centering
+    \caption{特殊角的三角函数值}
+    \begin{tabular}{|p{2cm}|p{2cm}|p{2cm}|p{2cm}|}
+        \hline
+        \textbf{角度} & \textbf{$\sin$} & \textbf{$\cos$} & \textbf{$\tan$} \\
+        \hline
+        $0^\circ$ & 0 & 1 & 0 \\
+        \hline
+        $30^\circ$ & $\frac{1}{2}$ & $\frac{\sqrt{3}}{2}$ & $\frac{\sqrt{3}}{3}$ \\
+        \hline
+        $45^\circ$ & $\frac{\sqrt{2}}{2}$ & $\frac{\sqrt{2}}{2}$ & 1 \\
+        \hline
+        $60^\circ$ & $\frac{\sqrt{3}}{2}$ & $\frac{1}{2}$ & $\sqrt{3}$ \\
+        \hline
+        $90^\circ$ & 1 & 0 & 不存在 \\
+        \hline
+        $180^\circ$ & 0 & -1 & 0 \\
+        \hline
+        $270^\circ$ & -1 & 0 & 不存在 \\
+        \hline
+    \end{tabular}
+\end{table}
+
+\part{三角函数的图像和性质}
+
+\chapter{三角函数的图像}
+\label{chap:trig_graphs}
+
+\section{正弦函数}
+
+$$y = \sin x$$
+
+定义域：$\mathbb{R}$，值域：$[-1, 1]$，周期：$2\pi$
+
+\begin{tikzpicture}[scale=0.8]
+    \draw[->] (-7,0) -- (7,0) node[right] {$x$};
+    \draw[->] (0,-2) -- (0,2) node[above] {$y$};
+    \draw[domain=-6.28:6.28,samples=100] plot (\x,{sin(\x r)});
+\end{tikzpicture}
+
+\section{余弦函数}
+
+$$y = \cos x$$
+
+定义域：$\mathbb{R}$，值域：$[-1, 1]$，周期：$2\pi$
+
+\begin{tikzpicture}[scale=0.8]
+    \draw[->] (-7,0) -- (7,0) node[right] {$x$};
+    \draw[->] (0,-2) -- (0,2) node[above] {$y$};
+    \draw[domain=-6.28:6.28,samples=100] plot (\x,{cos(\x r)});
+\end{tikzpicture}
+
+\section{正切函数}
+
+$$y = \tan x$$
+
+定义域：$\{x \mid x \neq \frac{\pi}{2} + k\pi, k \in \mathbb{Z}\}$，值域：$\mathbb{R}$，周期：$\pi$
+
+\begin{tikzpicture}[scale=0.8]
+    \draw[->] (-7,0) -- (7,0) node[right] {$x$};
+    \draw[->] (0,-3) -- (0,3) node[above] {$y$};
+    \draw[dashed] (-4.71,3) -- (-4.71,-3);
+    \draw[dashed] (-1.57,3) -- (-1.57,-3);
+    \draw[dashed] (1.57,3) -- (1.57,-3);
+    \draw[dashed] (4.71,3) -- (4.71,-3);
+    \draw[domain=-4.6: -1.6,samples=100] plot (\x,{tan(\x r)});
+    \draw[domain=-1.4: 1.4,samples=100] plot (\x,{tan(\x r)});
+    \draw[domain=1.6: 4.6,samples=100] plot (\x,{tan(\x r)});
+\end{tikzpicture}
+
+\chapter{三角函数的性质}
+\label{chap:trig_properties}
+
+\section{周期性}
+
+\begin{itemize}[leftmargin=2cm]
+    \item $\sin(x + 2k\pi) = \sin x$
+    \item $\cos(x + 2k\pi) = \cos x$
+    \item $\tan(x + k\pi) = \tan x$
+\end{itemize}
+
+其中 $k \in \mathbb{Z}$
+
+\section{奇偶性}
+
+\begin{itemize}[leftmargin=2cm]
+    \item $\sin(-x) = -\sin x$（奇函数）
+    \item $\cos(-x) = \cos x$（偶函数）
+    \item $\tan(-x) = -\tan x$（奇函数）
+\end{itemize}
+
+\section{单调性}
+
+\begin{table}[htbp]
+    \centering
+    \caption{三角函数的单调性}
+    \begin{tabular}{|p{2cm}|p{3cm}|p{5cm}|}
+        \hline
+        \textbf{函数} & \textbf{单调递增区间} & \textbf{单调递减区间} \\
+        \hline
+        $\sin x$ & $[-\frac{\pi}{2} + 2k\pi, \frac{\pi}{2} + 2k\pi]$ & $[\frac{\pi}{2} + 2k\pi, \frac{3\pi}{2} + 2k\pi]$ \\
+        \hline
+        $\cos x$ & $[\pi + 2k\pi, 2\pi + 2k\pi]$ & $[0 + 2k\pi, \pi + 2k\pi]$ \\
+        \hline
+        $\tan x$ & $(-\frac{\pi}{2} + k\pi, \frac{\pi}{2} + k\pi)$ & 无 \\
+        \hline
+    \end{tabular}
+\end{table}
+
+\part{三角恒等式}
+
+\chapter{同角三角函数的基本关系}
+\label{chap:trig_identities}
+
+\section{平方关系}
+
+$$\sin^2 \theta + \cos^2 \theta = 1$$
+
+\section{商数关系}
+
+$$\tan \theta = \frac{\sin \theta}{\cos \theta}$$
+
+\section{倒数关系}
+
+$$\sin \theta \cdot \csc \theta = 1$$
+$$\cos \theta \cdot \sec \theta = 1$$
+$$\tan \theta \cdot \cot \theta = 1$$
+
+\begin{example}
+已知 $\sin \theta = \frac{3}{5}$，求 $\cos \theta$ 和 $\tan \theta$。
+解：
+\begin{align*}
+\cos^2 \theta &= 1 - \sin^2 \theta = 1 - \left(\frac{3}{5}\right)^2 = \frac{16}{25} \\
+\cos \theta &= \pm \frac{4}{5} \\
+\tan \theta &= \frac{\sin \theta}{\cos \theta} = \pm \frac{3}{4}
+\end{align*}
+符号取决于 $\theta$ 所在象限。
+\end{example}
+
+\chapter{三角恒等变换}
+\label{chap:trig_transformations}
+
+\section{两角和与差公式}
+
+\begin{align*}
+\sin(\alpha + \beta) &= \sin\alpha \cos\beta + \cos\alpha \sin\beta \\
+\sin(\alpha - \beta) &= \sin\alpha \cos\beta - \cos\alpha \sin\beta \\
+\cos(\alpha + \beta) &= \cos\alpha \cos\beta - \sin\alpha \sin\beta \\
+\cos(\alpha - \beta) &= \cos\alpha \cos\beta + \sin\alpha \sin\beta \\
+\tan(\alpha + \beta) &= \frac{\tan\alpha + \tan\beta}{1 - \tan\alpha \tan\beta} \\
+\tan(\alpha - \beta) &= \frac{\tan\alpha - \tan\beta}{1 + \tan\alpha \tan\beta}
+\end{align*}
+
+\begin{example}
+求 $\sin 75^\circ$ 的值。
+解：$\sin 75^\circ = \sin(45^\circ + 30^\circ)$
+\begin{align*}
+&= \sin 45^\circ \cos 30^\circ + \cos 45^\circ \sin 30^\circ \\
+&= \frac{\sqrt{2}}{2} \times \frac{\sqrt{3}}{2} + \frac{\sqrt{2}}{2} \times \frac{1}{2} \\
+&= \frac{\sqrt{6} + \sqrt{2}}{4}
+\end{align*}
+\end{example}
+
+\section{二倍角公式}
+
+\begin{align*}
+\sin 2\alpha &= 2\sin\alpha \cos\alpha \\
+\cos 2\alpha &= \cos^2\alpha - \sin^2\alpha = 2\cos^2\alpha - 1 = 1 - 2\sin^2\alpha \\
+\tan 2\alpha &= \frac{2\tan\alpha}{1 - \tan^2\alpha}
+\end{align*}
+
+\section{降幂公式}
+
+$$\sin^2 \alpha = \frac{1 - \cos 2\alpha}{2}$$
+$$\cos^2 \alpha = \frac{1 + \cos 2\alpha}{2}$$
+
+\section{辅助角公式}
+
+$$a\sin\theta + b\cos\theta = A\sin(\theta + \varphi)$$
+
+其中 $A = \sqrt{a^2 + b^2}$，$\tan\varphi = \frac{b}{a}$
+
+\begin{example}
+将 $3\sin x + 4\cos x$ 化为 $A\sin(x + \varphi)$ 的形式。
+解：$A = \sqrt{3^2 + 4^2} = 5$，$\tan\varphi = \frac{4}{3}$
+所以 $3\sin x + 4\cos x = 5\sin(x + \varphi)$，其中 $\varphi = \arctan\frac{4}{3}$
+\end{example}
+
+\part{解三角形}
+
+\chapter{正弦定理}
+\label{chap:sine_law}
+
+\section{正弦定理}
+
+在任意三角形中，各边和它所对角的正弦值的比相等：
+
+$$\frac{a}{\sin A} = \frac{b}{\sin B} = \frac{c}{\sin C} = 2R$$
+
+其中 $R$ 是三角形外接圆半径。
+
+\section{正弦定理的应用}
+
+\begin{itemize}[leftmargin=2cm]
+    \item 已知两角和一边，求其他边和角
+    \item 已知两边和其中一边的对角，求其他边和角（可能有两解、一解或无解）
+\end{itemize}
+
+\chapter{余弦定理}
+\label{chap:cosine_law}
+
+\section{余弦定理}
+
+在任意三角形中，任何一边的平方等于其他两边平方的和减去这两边与它们夹角的余弦的积的两倍：
+
+$$c^2 = a^2 + b^2 - 2ab \cos C$$
+
+$$a^2 = b^2 + c^2 - 2bc \cos A$$
+
+$$b^2 = a^2 + c^2 - 2ac \cos B$$
+
+\section{余弦定理的应用}
+
+\begin{itemize}[leftmargin=2cm]
+    \item 已知三边，求三个角
+    \item 已知两边和夹角，求第三边和其他两个角
+\end{itemize}
+
+\begin{example}
+已知三角形三边分别为3, 4, 5，求最大角。
+解：最大角是边5所对的角C
+\begin{align*}
+\cos C &= \frac{3^2 + 4^2 - 5^2}{2 \times 3 \times 4} = \frac{9 + 16 - 25}{24} = 0 \\
+C &= 90^\circ
+\end{align*}
+这是一个直角三角形。
+\end{example}
+
+\part{三角函数的应用}
+
+\chapter{三角函数的实际应用}
+\label{chap:trig_applications}
+
+\section{测量问题}
+
+\begin{itemize}[leftmargin=2cm]
+    \item 测量高度（仰角、俯角）
+    \item 测量距离（方位角）
+    \item 航海和航空中的方向问题
+\end{itemize}
+
+\begin{example}
+从地面上一点测得山顶的仰角为 $30^\circ$，向前走100米后，测得仰角为 $60^\circ$，求山高。
+解：设山高为 $h$
+\begin{align*}
+\frac{h}{\tan 30^\circ} - \frac{h}{\tan 60^\circ} &= 100 \\
+h\sqrt{3} - \frac{h}{\sqrt{3}} &= 100 \\
+\frac{2h}{\sqrt{3}} &= 100 \\
+h &= 50\sqrt{3} \approx 86.6 \text{米}
+\end{align*}
+\end{example}
+
+\section{振动和波动}
+
+三角函数常用于描述周期性现象：
+\begin{itemize}[leftmargin=2cm]
+    \item 简谐振动：$x = A\sin(\omega t + \varphi)$
+    \item 声波和电磁波
+\end{itemize}
+
+\backmatter
+
+\end{document}

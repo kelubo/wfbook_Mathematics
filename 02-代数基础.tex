@@ -1,0 +1,569 @@
+% =================================================
+% 文件: 代数基础.tex
+% 章节: 数学知识 - 代数基础
+% 版本: v1.0
+% =================================================
+
+\documentclass[12pt,UTF8]{ctexbook}
+
+% 设置纸张信息。
+\input{../Book/common/page}
+
+% 设置字体，并解决显示难检字问题。
+\xeCJKsetup{AutoFallBack=true}
+\setCJKfamilyfont{hei}{SimHei}
+\setCJKfamilyfont{kai}{KaiTi}
+
+% 目录 chapter 级别加点（.）。
+\usepackage{titletoc}
+\titlecontents{chapter}[0pt]{\vspace{3mm}\bf\addvspace{2pt}\filright}{\contentspush{\thecontentslabel\hspace{0.8em}}}{}{\titlerule*[8pt]{.}\contentspage}
+
+% 支持目录点击跳转
+\usepackage[colorlinks,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+
+% 设置 part 和 chapter 标题格式。
+\ctexset{
+	part/name= {第,卷},
+	part/number={\chinese{part}},
+	chapter/name={第,章},
+	chapter/number={\arabic{chapter}}
+}
+
+% 图片相关设置。
+\usepackage{graphicx}
+\graphicspath{{Images/}}
+
+% 注脚每页重新编号，避免编号过大。
+\usepackage[perpage]{footmisc}
+
+% 列表格式支持，列表项向右偏移。
+\usepackage{enumitem}
+
+% 代码块设置（带边框和行号）
+\usepackage{listings}
+\usepackage{xcolor}
+\lstset{
+    frame=single,
+    numbers=left,
+    basicstyle=\ttfamily\small,
+    breaklines=true,
+    numberstyle=\tiny\color{gray},
+    xleftmargin=2em,
+    framexleftmargin=1.5em,
+    framerule=0.4pt,
+    backgroundcolor=\color{gray!5},
+    showspaces=false,
+    showstringspaces=false
+}
+
+% 设置段落间距
+\setlength{\parskip}{0.8em plus 0.2em minus 0.1em}
+
+% 表格设置
+\usepackage{multirow}
+
+% 数学公式支持
+\usepackage{amsmath,amssymb}
+
+\title{\heiti\zihao{0} 代数基础}
+\author{WangFei}
+\date{\today}
+
+\begin{document}
+
+\maketitle
+\tableofcontents
+
+\frontmatter
+\chapter{前言}
+
+代数是算术的延伸，引入了字母表示未知数，使我们能够解决更复杂的问题。本章将介绍初中阶段的代数知识，包括代数式、方程、不等式等核心内容。
+
+通过学习本章，您将掌握：
+\begin{itemize}[leftmargin=2cm]
+    \item 用字母表示数的方法
+    \item 代数式的运算规则
+    \item 一元一次方程和一元二次方程的解法
+    \item 不等式的基本性质和解法
+    \item 函数的初步概念
+\end{itemize}
+
+\mainmatter
+
+\part{代数式}
+
+\chapter{用字母表示数}
+\label{chap:algebraic_notation}
+
+\section{字母表示数的意义}
+
+用字母表示数是代数的核心思想，可以：
+\begin{itemize}[leftmargin=2cm]
+    \item 表示任意数
+    \item 表示特定规律
+    \item 表示未知数
+\end{itemize}
+
+\begin{example}
+用字母表示下列规律：
+\begin{itemize}[leftmargin=1cm]
+    \item 加法交换律：$a + b = b + a$
+    \item 乘法分配律：$a(b + c) = ab + ac$
+    \item 圆的周长公式：$C = 2\pi r$
+\end{itemize}
+\end{example}
+
+\section{代数式}
+
+由数和字母用运算符号连接而成的式子叫做代数式。
+
+$$3x, \quad 2a + 3b, \quad \frac{x}{y}, \quad x^2 + 2x + 1$$
+
+注意：单独一个数或一个字母也是代数式。
+
+\section{代数式的值}
+
+用具体数值代替代数式中的字母，计算出的结果叫做代数式的值。
+
+\begin{example}
+当 $x = 2$ 时，求代数式 $3x + 5$ 的值。
+解：$3 \times 2 + 5 = 6 + 5 = 11$
+\end{example}
+
+\chapter{整式的运算}
+\label{chap:integral_expression}
+
+\section{整式的概念}
+
+\begin{itemize}[leftmargin=2cm]
+    \item \textbf{单项式}：由数与字母的积组成的代数式，如 $3x, -2ab$
+    \item \textbf{多项式}：几个单项式的和，如 $2x + 3, x^2 - 2x + 1$
+    \item \textbf{整式}：单项式和多项式统称整式
+\end{itemize}
+
+\section{整式的加减法}
+
+\subsection{合并同类项}
+
+所含字母相同，并且相同字母的指数也相同的项叫做同类项。
+
+$$3x + 5x = (3 + 5)x = 8x$$
+
+\begin{example}
+合并同类项：$2x^2 + 3xy - x^2 + 4xy$
+解：$(2x^2 - x^2) + (3xy + 4xy) = x^2 + 7xy$
+\end{example}
+
+\subsection{去括号法则}
+
+\begin{itemize}[leftmargin=2cm]
+    \item 括号前是"+"，去括号后各项符号不变：$a + (b - c) = a + b - c$
+    \item 括号前是"-"，去括号后各项符号改变：$a - (b - c) = a - b + c$
+\end{itemize}
+
+\begin{example}
+化简：$2(x + y) - 3(x - y)$
+解：$2x + 2y - 3x + 3y = -x + 5y$
+\end{example}
+
+\section{整式的乘法}
+
+\subsection{同底数幂的乘法}
+
+$$a^m \cdot a^n = a^{m+n}$$
+
+$$2^3 \cdot 2^2 = 2^{3+2} = 2^5 = 32$$
+
+\subsection{幂的乘方}
+
+$$(a^m)^n = a^{mn}$$
+
+$$(2^3)^2 = 2^{3 \times 2} = 2^6 = 64$$
+
+\subsection{积的乘方}
+
+$$(ab)^n = a^n b^n$$
+
+$$(2x)^3 = 2^3 x^3 = 8x^3$$
+
+\subsection{单项式乘单项式}
+
+$$3x \cdot 2xy = 6x^2 y$$
+
+\subsection{单项式乘多项式}
+
+$$2x(x + y) = 2x^2 + 2xy$$
+
+\subsection{多项式乘多项式}
+
+$$(x + a)(x + b) = x^2 + (a + b)x + ab$$
+
+\begin{example}
+计算：$(x + 2)(x + 3)$
+解：$x^2 + (2 + 3)x + 2 \times 3 = x^2 + 5x + 6$
+\end{example}
+
+\section{乘法公式}
+
+\subsection{平方差公式}
+
+$$(a + b)(a - b) = a^2 - b^2$$
+
+\begin{example}
+计算：$(2x + 3)(2x - 3)$
+解：$(2x)^2 - 3^2 = 4x^2 - 9$
+\end{example}
+
+\subsection{完全平方公式}
+
+$$(a + b)^2 = a^2 + 2ab + b^2$$
+$$(a - b)^2 = a^2 - 2ab + b^2$$
+
+\begin{example}
+计算：$(x - 2)^2$
+解：$x^2 - 2 \times x \times 2 + 2^2 = x^2 - 4x + 4$
+\end{example}
+
+\section{整式的除法}
+
+$$a^m \div a^n = a^{m-n} \quad (a \neq 0)$$
+
+$$2^5 \div 2^2 = 2^{5-2} = 2^3 = 8$$
+
+\part{方程}
+
+\chapter{一元一次方程}
+\label{chap:linear_equation}
+
+\section{方程的概念}
+
+含有未知数的等式叫做方程。
+
+$$2x + 5 = 11, \quad x - 3 = 0$$
+
+使方程左右两边相等的未知数的值叫做方程的解。
+
+\section{一元一次方程}
+
+只含有一个未知数，并且未知数的次数是1的方程叫做一元一次方程。
+
+$$ax + b = 0 \quad (a \neq 0)$$
+
+\section{解方程的步骤}
+
+\begin{enumerate}[leftmargin=2cm]
+    \item 去分母（如果有分母）
+    \item 去括号
+    \item 移项（将含未知数的项移到左边，常数项移到右边）
+    \item 合并同类项
+    \item 系数化为1
+\end{enumerate}
+
+\begin{example}
+解方程：$2(x + 1) - 3 = 5$
+解：
+\begin{align*}
+2(x + 1) - 3 &= 5 \\
+2x + 2 - 3 &= 5 \quad \text{去括号} \\
+2x - 1 &= 5 \quad \text{合并同类项} \\
+2x &= 5 + 1 \quad \text{移项} \\
+2x &= 6 \\
+x &= 3 \quad \text{系数化为1}
+\end{align*}
+\end{example}
+
+\section{一元一次方程应用题}
+
+\begin{example}
+小明买了3支笔和2个笔记本，共花了18元。已知笔记本每个4元，求每支笔多少钱？
+解：设每支笔 $x$ 元
+\begin{align*}
+3x + 2 \times 4 &= 18 \\
+3x + 8 &= 18 \\
+3x &= 10 \\
+x &= \frac{10}{3} \approx 3.33
+\end{align*}
+答：每支笔约3.33元。
+\end{example}
+
+\chapter{二元一次方程组}
+\label{chap:system_of_equations}
+
+\section{二元一次方程组的概念}
+
+含有两个未知数，并且每个未知数的次数都是1的方程叫做二元一次方程。
+
+$$x + y = 5, \quad 2x - y = 1$$
+
+由两个二元一次方程组成的方程组叫做二元一次方程组。
+
+$$\begin{cases}
+x + y = 5 \\
+2x - y = 1
+\end{cases}$$
+
+\section{解方程组的方法}
+
+\subsection{代入消元法}
+
+从一个方程中解出一个未知数，代入另一个方程，消去一个未知数。
+
+\begin{example}
+解方程组：
+$$\begin{cases}
+x + y = 5 \\
+2x - y = 1
+\end{cases}$$
+解：由第一个方程得 $y = 5 - x$，代入第二个方程：
+\begin{align*}
+2x - (5 - x) &= 1 \\
+2x - 5 + x &= 1 \\
+3x &= 6 \\
+x &= 2
+\end{align*}
+则 $y = 5 - 2 = 3$，所以解为 $\begin{cases} x = 2 \\ y = 3 \end{cases}$
+\end{example}
+
+\subsection{加减消元法}
+
+将两个方程相加或相减，消去一个未知数。
+
+\begin{example}
+解方程组：
+$$\begin{cases}
+x + y = 5 \\
+2x - y = 1
+\end{cases}$$
+解：两个方程相加：
+\begin{align*}
+(x + y) + (2x - y) &= 5 + 1 \\
+3x &= 6 \\
+x &= 2
+\end{align*}
+代入第一个方程得 $y = 3$，所以解为 $\begin{cases} x = 2 \\ y = 3 \end{cases}$
+\end{example}
+
+\chapter{一元二次方程}
+\label{chap:quadratic_equation}
+
+\section{一元二次方程的概念}
+
+只含有一个未知数，并且未知数的最高次数是2的方程叫做一元二次方程。
+
+$$ax^2 + bx + c = 0 \quad (a \neq 0)$$
+
+\section{解一元二次方程的方法}
+
+\subsection{直接开平方法}
+
+对于形如 $x^2 = k$ 的方程：
+
+$$x = \pm \sqrt{k}$$
+
+\begin{example}
+解方程：$x^2 - 4 = 0$
+解：$x^2 = 4$，所以 $x = \pm 2$
+\end{example}
+
+\subsection{配方法}
+
+将方程化为 $(x + m)^2 = n$ 的形式：
+
+\begin{example}
+解方程：$x^2 + 4x - 5 = 0$
+解：
+\begin{align*}
+x^2 + 4x &= 5 \\
+x^2 + 4x + 4 &= 5 + 4 \\
+(x + 2)^2 &= 9 \\
+x + 2 &= \pm 3 \\
+x &= 1 \text{ 或 } x = -5
+\end{align*}
+\end{example}
+
+\subsection{公式法}
+
+$$x = \frac{-b \pm \sqrt{b^2 - 4ac}}{2a}$$
+
+其中 $\Delta = b^2 - 4ac$ 叫做判别式：
+\begin{itemize}[leftmargin=2cm]
+    \item $\Delta > 0$：有两个不相等的实数根
+    \item $\Delta = 0$：有两个相等的实数根
+    \item $\Delta < 0$：没有实数根
+\end{itemize}
+
+\begin{example}
+解方程：$x^2 + 4x - 5 = 0$
+解：$a = 1, b = 4, c = -5$
+\begin{align*}
+\Delta &= 4^2 - 4 \times 1 \times (-5) = 16 + 20 = 36 \\
+x &= \frac{-4 \pm \sqrt{36}}{2 \times 1} = \frac{-4 \pm 6}{2} \\
+x &= 1 \text{ 或 } x = -5
+\end{align*}
+\end{example}
+
+\subsection{因式分解法}
+
+将方程化为 $(x - x_1)(x - x_2) = 0$ 的形式：
+
+\begin{example}
+解方程：$x^2 + 4x - 5 = 0$
+解：$(x + 5)(x - 1) = 0$，所以 $x = -5$ 或 $x = 1$
+\end{example}
+
+\section{根与系数的关系（韦达定理）}
+
+对于方程 $ax^2 + bx + c = 0$，两根之和与两根之积：
+
+$$x_1 + x_2 = -\frac{b}{a}, \quad x_1 x_2 = \frac{c}{a}$$
+
+\part{不等式}
+
+\chapter{不等式的基本性质}
+\label{chap:inequality_properties}
+
+\section{不等式的概念}
+
+用不等号连接的式子叫做不等式。
+
+$$x > 3, \quad 2x + 1 \leq 5, \quad x \neq 0$$
+
+\section{不等式的基本性质}
+
+\begin{itemize}[leftmargin=2cm]
+    \item \textbf{性质1}：不等式两边同时加上（或减去）同一个数，不等号方向不变：$a > b \Rightarrow a + c > b + c$
+    \item \textbf{性质2}：不等式两边同时乘以（或除以）同一个正数，不等号方向不变：$a > b, c > 0 \Rightarrow ac > bc$
+    \item \textbf{性质3}：不等式两边同时乘以（或除以）同一个负数，不等号方向改变：$a > b, c < 0 \Rightarrow ac < bc$
+\end{itemize}
+
+\chapter{一元一次不等式}
+\label{chap:linear_inequality}
+
+\section{一元一次不等式的概念}
+
+只含有一个未知数，并且未知数的次数是1的不等式叫做一元一次不等式。
+
+$$ax + b > 0 \quad (a \neq 0)$$
+
+\section{解一元一次不等式}
+
+\begin{example}
+解不等式：$2x + 3 > 7$
+解：
+\begin{align*}
+2x &> 7 - 3 \\
+2x &> 4 \\
+x &> 2
+\end{align*}
+\end{example}
+
+\section{一元一次不等式组}
+
+由几个一元一次不等式组成的不等式组叫做一元一次不等式组。
+
+$$\begin{cases}
+x > 2 \\
+x < 5
+\end{cases}$$
+
+不等式组的解集是各个不等式解集的交集。
+
+\part{函数初步}
+
+\chapter{函数的概念}
+\label{chap:function_concept}
+
+\section{函数的定义}
+
+在一个变化过程中，如果有两个变量 $x$ 和 $y$，并且对于 $x$ 的每一个确定的值，$y$ 都有唯一确定的值与之对应，那么就说 $x$ 是自变量，$y$ 是 $x$ 的函数。
+
+$$y = f(x)$$
+
+\section{函数的表示方法}
+
+\begin{itemize}[leftmargin=2cm]
+    \item \textbf{解析式法}：用数学式子表示函数关系，如 $y = 2x + 1$
+    \item \textbf{列表法}：用表格表示函数关系
+    \item \textbf{图像法}：用图像表示函数关系
+\end{itemize}
+
+\chapter{一次函数}
+\label{chap:linear_function}
+
+\section{一次函数的概念}
+
+形如 $y = kx + b$（$k, b$ 为常数，$k \neq 0$）的函数叫做一次函数。
+
+当 $b = 0$ 时，$y = kx$ 叫做正比例函数。
+
+\section{一次函数的图像}
+
+一次函数的图像是一条直线：
+\begin{itemize}[leftmargin=2cm]
+    \item $k > 0$：直线从左下到右上，$y$ 随 $x$ 增大而增大
+    \item $k < 0$：直线从左上到右下，$y$ 随 $x$ 增大而减小
+    \item $b$ 是直线与 $y$ 轴的交点纵坐标
+\end{itemize}
+
+\section{一次函数的性质}
+
+\begin{table}[htbp]
+    \centering
+    \caption{一次函数的性质}
+    \begin{tabular}{|p{3cm}|p{5cm}|p{4cm}|}
+        \hline
+        \textbf{参数} & \textbf{符号} & \textbf{图像特征} \\
+        \hline
+        斜率 $k$ & $k > 0$ & 直线上升，$y$ 随 $x$ 增大而增大 \\
+        \hline
+        斜率 $k$ & $k < 0$ & 直线下降，$y$ 随 $x$ 增大而减小 \\
+        \hline
+        截距 $b$ & $b > 0$ & 直线与 $y$ 轴交于正半轴 \\
+        \hline
+        截距 $b$ & $b < 0$ & 直线与 $y$ 轴交于负半轴 \\
+        \hline
+    \end{tabular}
+\end{table}
+
+\chapter{二次函数}
+\label{chap:quadratic_function}
+
+\section{二次函数的概念}
+
+形如 $y = ax^2 + bx + c$（$a, b, c$ 为常数，$a \neq 0$）的函数叫做二次函数。
+
+\section{二次函数的图像}
+
+二次函数的图像是抛物线：
+\begin{itemize}[leftmargin=2cm]
+    \item $a > 0$：抛物线开口向上
+    \item $a < 0$：抛物线开口向下
+    \item 对称轴：$x = -\frac{b}{2a}$
+    \item 顶点坐标：$\left(-\frac{b}{2a}, \frac{4ac - b^2}{4a}\right)$
+\end{itemize}
+
+\section{二次函数的性质}
+
+\begin{table}[htbp]
+    \centering
+    \caption{二次函数的性质}
+    \begin{tabular}{|p{3cm}|p{5cm}|p{4cm}|}
+        \hline
+        \textbf{参数} & \textbf{符号} & \textbf{图像特征} \\
+        \hline
+        $a$ & $a > 0$ & 开口向上，有最小值 \\
+        \hline
+        $a$ & $a < 0$ & 开口向下，有最大值 \\
+        \hline
+        $b$ & $ab > 0$ & 对称轴在 $y$ 轴左侧 \\
+        \hline
+        $b$ & $ab < 0$ & 对称轴在 $y$ 轴右侧 \\
+        \hline
+        $c$ & $c > 0$ & 抛物线与 $y$ 轴交于正半轴 \\
+        \hline
+    \end{tabular}
+\end{table}
+
+\backmatter
+
+\end{document}

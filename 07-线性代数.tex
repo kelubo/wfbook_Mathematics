@@ -1,0 +1,379 @@
+% =================================================
+% 文件: 线性代数.tex
+% 章节: 数学知识 - 线性代数
+% 版本: v1.0
+% =================================================
+
+\documentclass[12pt,UTF8]{ctexbook}
+
+% 设置纸张信息。
+\input{../Book/common/page}
+
+% 设置字体，并解决显示难检字问题。
+\xeCJKsetup{AutoFallBack=true}
+\setCJKfamilyfont{hei}{SimHei}
+\setCJKfamilyfont{kai}{KaiTi}
+
+% 目录 chapter 级别加点（.）。
+\usepackage{titletoc}
+\titlecontents{chapter}[0pt]{\vspace{3mm}\bf\addvspace{2pt}\filright}{\contentspush{\thecontentslabel\hspace{0.8em}}}{}{\titlerule*[8pt]{.}\contentspage}
+
+% 支持目录点击跳转
+\usepackage[colorlinks,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+
+% 设置 part 和 chapter 标题格式。
+\ctexset{
+	part/name= {第,卷},
+	part/number={\chinese{part}},
+	chapter/name={第,章},
+	chapter/number={\arabic{chapter}}
+}
+
+% 图片相关设置。
+\usepackage{graphicx}
+\graphicspath{{Images/}}
+
+% 注脚每页重新编号，避免编号过大。
+\usepackage[perpage]{footmisc}
+
+% 列表格式支持，列表项向右偏移。
+\usepackage{enumitem}
+
+% 代码块设置（带边框和行号）
+\usepackage{listings}
+\usepackage{xcolor}
+\lstset{
+    frame=single,
+    numbers=left,
+    basicstyle=\ttfamily\small,
+    breaklines=true,
+    numberstyle=\tiny\color{gray},
+    xleftmargin=2em,
+    framexleftmargin=1.5em,
+    framerule=0.4pt,
+    backgroundcolor=\color{gray!5},
+    showspaces=false,
+    showstringspaces=false
+}
+
+% 设置段落间距
+\setlength{\parskip}{0.8em plus 0.2em minus 0.1em}
+
+% 表格设置
+\usepackage{multirow}
+
+% 数学公式支持
+\usepackage{amsmath,amssymb}
+
+\title{\heiti\zihao{0} 线性代数}
+\author{WangFei}
+\date{\today}
+
+\begin{document}
+
+\maketitle
+\tableofcontents
+
+\frontmatter
+\chapter{前言}
+
+线性代数是研究向量空间和线性变换的数学分支，是现代数学的重要基础，广泛应用于计算机科学、物理学、工程学等领域。本章将介绍大学阶段的线性代数知识，包括向量、矩阵、行列式、线性方程组、特征值等核心内容。
+
+通过学习本章，您将掌握：
+\begin{itemize}[leftmargin=2cm]
+    \item 向量的概念和运算
+    \item 矩阵的概念和运算
+    \item 行列式的计算方法
+    \item 线性方程组的解法
+    \item 特征值和特征向量
+\end{itemize}
+
+\mainmatter
+
+\part{向量}
+
+\chapter{向量的概念}
+\label{chap:vector_concept}
+
+\section{n维向量}
+
+$n$ 维向量是由 $n$ 个有序数组成的数组：
+
+$$\mathbf{a} = \begin{bmatrix} a_1 \\ a_2 \\ \vdots \\ a_n \end{bmatrix}$$
+
+其中 $a_i$ 称为向量的第 $i$ 个分量。
+
+\section{向量的运算}
+
+\subsection{加法}
+
+$$\mathbf{a} + \mathbf{b} = \begin{bmatrix} a_1 + b_1 \\ a_2 + b_2 \\ \vdots \\ a_n + b_n \end{bmatrix}$$
+
+\subsection{数乘}
+
+$$k\mathbf{a} = \begin{bmatrix} ka_1 \\ ka_2 \\ \vdots \\ ka_n \end{bmatrix}$$
+
+\section{向量的线性组合}
+
+对于向量 $\mathbf{a}_1, \mathbf{a}_2, \dots, \mathbf{a}_m$ 和数 $k_1, k_2, \dots, k_m$，表达式：
+
+$$k_1\mathbf{a}_1 + k_2\mathbf{a}_2 + \dots + k_m\mathbf{a}_m$$
+
+称为向量 $\mathbf{a}_1, \mathbf{a}_2, \dots, \mathbf{a}_m$ 的线性组合。
+
+\section{向量的线性相关性}
+
+若存在不全为零的数 $k_1, k_2, \dots, k_m$，使得：
+
+$$k_1\mathbf{a}_1 + k_2\mathbf{a}_2 + \dots + k_m\mathbf{a}_m = \mathbf{0}$$
+
+则称向量组 $\mathbf{a}_1, \mathbf{a}_2, \dots, \mathbf{a}_m$ 线性相关；否则称为线性无关。
+
+\begin{example}
+判断向量 $\mathbf{a}_1 = \begin{bmatrix} 1 \\ 2 \end{bmatrix}$ 和 $\mathbf{a}_2 = \begin{bmatrix} 2 \\ 4 \end{bmatrix}$ 是否线性相关。
+解：设 $k_1\mathbf{a}_1 + k_2\mathbf{a}_2 = \mathbf{0}$，则：
+$$\begin{cases} k_1 + 2k_2 = 0 \\ 2k_1 + 4k_2 = 0 \end{cases}$$
+取 $k_1 = 2$，$k_2 = -1$，满足条件，所以线性相关。
+\end{example}
+
+\chapter{向量空间}
+\label{chap:vector_space}
+
+\section{向量空间的定义}
+
+非空集合 $V$ 称为向量空间，如果对任意 $\mathbf{a}, \mathbf{b} \in V$ 和 $k \in \mathbb{R}$，都有：
+
+\begin{itemize}[leftmargin=2cm]
+    \item $\mathbf{a} + \mathbf{b} \in V$
+    \item $k\mathbf{a} \in V$
+\end{itemize}
+
+\section{基和维数}
+
+向量空间 $V$ 中线性无关向量的最大个数称为 $V$ 的维数，记为 $\dim(V)$。
+
+若 $\mathbf{e}_1, \mathbf{e}_2, \dots, \mathbf{e}_n$ 是 $V$ 的一组线性无关向量，且 $V$ 中任意向量都可由它们线性表示，则称 $\mathbf{e}_1, \mathbf{e}_2, \dots, \mathbf{e}_n$ 是 $V$ 的一组基。
+
+标准基：$\mathbf{e}_1 = \begin{bmatrix} 1 \\ 0 \\ \vdots \\ 0 \end{bmatrix}$，$\mathbf{e}_2 = \begin{bmatrix} 0 \\ 1 \\ \vdots \\ 0 \end{bmatrix}$，$\dots$，$\mathbf{e}_n = \begin{bmatrix} 0 \\ 0 \\ \vdots \\ 1 \end{bmatrix}$
+
+\section{向量的内积}
+
+向量 $\mathbf{a} = \begin{bmatrix} a_1 \\ a_2 \\ \vdots \\ a_n \end{bmatrix}$ 和 $\mathbf{b} = \begin{bmatrix} b_1 \\ b_2 \\ \vdots \\ b_n \end{bmatrix}$ 的内积定义为：
+
+$$\mathbf{a} \cdot \mathbf{b} = a_1b_1 + a_2b_2 + \dots + a_nb_n$$
+
+向量的长度（范数）：$|\mathbf{a}| = \sqrt{\mathbf{a} \cdot \mathbf{a}}$
+
+向量的夹角：$\cos\theta = \frac{\mathbf{a} \cdot \mathbf{b}}{|\mathbf{a}||\mathbf{b}|}$
+
+\part{矩阵}
+
+\chapter{矩阵的概念}
+\label{chap:matrix_concept}
+
+\section{矩阵的定义}
+
+由 $m \times n$ 个数排列成的矩形阵列称为 $m$ 行 $n$ 列矩阵，记为 $A_{m \times n}$：
+
+$$A = \begin{bmatrix} a_{11} & a_{12} & \dots & a_{1n} \\ a_{21} & a_{22} & \dots & a_{2n} \\ \vdots & \vdots & \ddots & \vdots \\ a_{m1} & a_{m2} & \dots & a_{mn} \end{bmatrix}$$
+
+\section{特殊矩阵}
+
+\begin{table}[htbp]
+    \centering
+    \caption{特殊矩阵}
+    \begin{tabular}{|p{3cm}|p{8cm}|}
+        \hline
+        \textbf{类型} & \textbf{定义} \\
+        \hline
+        方阵 & $m = n$ 的矩阵 \\
+        \hline
+        零矩阵 & 所有元素都为0的矩阵，记为 $\mathbf{0}$ \\
+        \hline
+        单位矩阵 & 主对角线元素为1，其余为0的方阵，记为 $I$ \\
+        \hline
+        对角矩阵 & 主对角线以外元素都为0的方阵 \\
+        \hline
+        对称矩阵 & $A^T = A$ 的方阵 \\
+        \hline
+        反对称矩阵 & $A^T = -A$ 的方阵 \\
+        \hline
+    \end{tabular}
+\end{table}
+
+\chapter{矩阵的运算}
+\label{chap:matrix_operations}
+
+\section{矩阵的加法和数乘}
+
+$$A + B = \begin{bmatrix} a_{ij} + b_{ij} \end{bmatrix}$$
+$$kA = \begin{bmatrix} ka_{ij} \end{bmatrix}$$
+
+\section{矩阵的乘法}
+
+若 $A$ 是 $m \times s$ 矩阵，$B$ 是 $s \times n$ 矩阵，则 $AB$ 是 $m \times n$ 矩阵：
+
+$$(AB)_{ij} = \sum_{k=1}^{s} a_{ik}b_{kj}$$
+
+\begin{example}
+计算 $A = \begin{bmatrix} 1 & 2 \\ 3 & 4 \end{bmatrix}$ 和 $B = \begin{bmatrix} 5 & 6 \\ 7 & 8 \end{bmatrix}$ 的乘积。
+解：
+$$AB = \begin{bmatrix} 1 \times 5 + 2 \times 7 & 1 \times 6 + 2 \times 8 \\ 3 \times 5 + 4 \times 7 & 3 \times 6 + 4 \times 8 \end{bmatrix} = \begin{bmatrix} 19 & 22 \\ 43 & 50 \end{bmatrix}$$
+\end{example}
+
+\section{矩阵的转置}
+
+$$A^T = \begin{bmatrix} a_{ji} \end{bmatrix}$$
+
+性质：$(AB)^T = B^T A^T$
+
+\section{矩阵的逆}
+
+若存在矩阵 $B$，使得 $AB = BA = I$，则称 $A$ 可逆，$B$ 是 $A$ 的逆矩阵，记为 $A^{-1}$。
+
+逆矩阵的性质：$(A^{-1})^{-1} = A$，$(AB)^{-1} = B^{-1}A^{-1}$
+
+\part{行列式}
+
+\chapter{行列式的概念}
+\label{chap:determinant_concept}
+
+\section{行列式的定义}
+
+$n$ 阶行列式定义为：
+
+$$\det(A) = |A| = \sum_{\sigma} (-1)^{\tau(\sigma)} a_{1\sigma(1)}a_{2\sigma(2)}\dots a_{n\sigma(n)}$$
+
+其中 $\sigma$ 是 $1, 2, \dots, n$ 的一个排列，$\tau(\sigma)$ 是排列 $\sigma$ 的逆序数。
+
+\section{二阶行列式}
+
+$$\begin{vmatrix} a & b \\ c & d \end{vmatrix} = ad - bc$$
+
+\section{三阶行列式}
+
+$$\begin{vmatrix} a_{11} & a_{12} & a_{13} \\ a_{21} & a_{22} & a_{23} \\ a_{31} & a_{32} & a_{33} \end{vmatrix} = a_{11}a_{22}a_{33} + a_{12}a_{23}a_{31} + a_{13}a_{21}a_{32} - a_{13}a_{22}a_{31} - a_{12}a_{21}a_{33} - a_{11}a_{23}a_{32}$$
+
+\chapter{行列式的性质}
+\label{chap:determinant_properties}
+
+\begin{itemize}[leftmargin=2cm]
+    \item 交换行列式的两行（列），行列式变号
+    \item 行列式的某一行（列）乘以常数 $k$，行列式变为原来的 $k$ 倍
+    \item 行列式的某一行（列）的倍数加到另一行（列），行列式不变
+    \item 若行列式有两行（列）成比例，则行列式为0
+    \item $|AB| = |A||B|$
+\end{itemize}
+
+\section{行列式的计算}
+
+\subsection{按行（列）展开}
+
+$$|A| = \sum_{j=1}^{n} a_{ij}A_{ij}$$
+
+其中 $A_{ij} = (-1)^{i+j}M_{ij}$ 是代数余子式，$M_{ij}$ 是余子式。
+
+\begin{example}
+计算行列式 $\begin{vmatrix} 1 & 2 & 3 \\ 4 & 5 & 6 \\ 7 & 8 & 9 \end{vmatrix}$。
+解：按第一行展开：
+$$1 \times \begin{vmatrix} 5 & 6 \\ 8 & 9 \end{vmatrix} - 2 \times \begin{vmatrix} 4 & 6 \\ 7 & 9 \end{vmatrix} + 3 \times \begin{vmatrix} 4 & 5 \\ 7 & 8 \end{vmatrix}$$
+$$= 1 \times (45 - 48) - 2 \times (36 - 42) + 3 \times (32 - 35)$$
+$$= 1 \times (-3) - 2 \times (-6) + 3 \times (-3) = -3 + 12 - 9 = 0$$
+\end{example}
+
+\part{线性方程组}
+
+\chapter{线性方程组}
+\label{chap:linear_systems}
+
+\section{线性方程组的矩阵表示}
+
+$$A\mathbf{x} = \mathbf{b}$$
+
+其中 $A$ 是系数矩阵，$\mathbf{x}$ 是未知向量，$\mathbf{b}$ 是常数向量。
+
+\section{高斯消元法}
+
+通过初等行变换将增广矩阵化为阶梯形矩阵，然后求解。
+
+\begin{example}
+解方程组 $\begin{cases} x + y = 3 \\ 2x - y = 0 \end{cases}$。
+解：增广矩阵为 $\begin{bmatrix} 1 & 1 & 3 \\ 2 & -1 & 0 \end{bmatrix}$
+第二行减去第一行的2倍：$\begin{bmatrix} 1 & 1 & 3 \\ 0 & -3 & -6 \end{bmatrix}$
+第二行除以-3：$\begin{bmatrix} 1 & 1 & 3 \\ 0 & 1 & 2 \end{bmatrix}$
+第一行减去第二行：$\begin{bmatrix} 1 & 0 & 1 \\ 0 & 1 & 2 \end{bmatrix}$
+所以 $x = 1$，$y = 2$。
+\end{example}
+
+\section{线性方程组解的判定}
+
+\begin{table}[htbp]
+    \centering
+    \caption{线性方程组解的情况}
+    \begin{tabular}{|p{3cm}|p{8cm}|}
+        \hline
+        \textbf{条件} & \textbf{解的情况} \\
+        \hline
+        $r(A) = r(\overline{A}) = n$ & 唯一解 \\
+        \hline
+        $r(A) = r(\overline{A}) < n$ & 无穷多解 \\
+        \hline
+        $r(A) \neq r(\overline{A})$ & 无解 \\
+        \hline
+    \end{tabular}
+\end{table}
+
+其中 $r(A)$ 是系数矩阵的秩，$r(\overline{A})$ 是增广矩阵的秩，$n$ 是未知数个数。
+
+\part{特征值与特征向量}
+
+\chapter{特征值与特征向量}
+\label{chap:eigenvalues}
+
+\section{特征值与特征向量的定义}
+
+若存在数 $\lambda$ 和非零向量 $\mathbf{x}$，使得：
+
+$$A\mathbf{x} = \lambda\mathbf{x}$$
+
+则称 $\lambda$ 是矩阵 $A$ 的特征值，$\mathbf{x}$ 是 $A$ 的对应于特征值 $\lambda$ 的特征向量。
+
+\section{特征值的计算}
+
+特征方程：$|A - \lambda I| = 0$
+
+解特征方程得到特征值。
+
+\begin{example}
+求矩阵 $A = \begin{bmatrix} 1 & 2 \\ 3 & 4 \end{bmatrix}$ 的特征值。
+解：特征方程为 $\begin{vmatrix} 1 - \lambda & 2 \\ 3 & 4 - \lambda \end{vmatrix} = 0$
+$$(1 - \lambda)(4 - \lambda) - 6 = 0$$
+$$\lambda^2 - 5\lambda - 2 = 0$$
+解得 $\lambda = \frac{5 \pm \sqrt{33}}{2}$
+\end{example}
+
+\section{特征值的性质}
+
+\begin{itemize}[leftmargin=2cm]
+    \item 矩阵的迹等于所有特征值之和：$\text{tr}(A) = \sum \lambda_i$
+    \item 矩阵的行列式等于所有特征值之积：$|A| = \prod \lambda_i$
+    \item 若 $A$ 可逆，则 $A^{-1}$ 的特征值为 $\frac{1}{\lambda_i}$
+\end{itemize}
+
+\section{相似矩阵}
+
+若存在可逆矩阵 $P$，使得 $P^{-1}AP = B$，则称 $A$ 与 $B$ 相似。
+
+相似矩阵有相同的特征值。
+
+\section{矩阵的对角化}
+
+若 $A$ 有 $n$ 个线性无关的特征向量，则 $A$ 可对角化：
+
+$$A = PDP^{-1}$$
+
+其中 $D$ 是对角矩阵，对角线元素是 $A$ 的特征值，$P$ 的列是对应的特征向量。
+
+\backmatter
+
+\end{document}

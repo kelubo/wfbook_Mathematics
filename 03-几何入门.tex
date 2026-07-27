@@ -1,0 +1,544 @@
+% =================================================
+% 文件: 几何入门.tex
+% 章节: 数学知识 - 几何入门
+% 版本: v1.0
+% =================================================
+
+\documentclass[12pt,UTF8]{ctexbook}
+
+% 设置纸张信息。
+\input{../Book/common/page}
+
+% 设置字体，并解决显示难检字问题。
+\xeCJKsetup{AutoFallBack=true}
+\setCJKfamilyfont{hei}{SimHei}
+\setCJKfamilyfont{kai}{KaiTi}
+
+% 目录 chapter 级别加点（.）。
+\usepackage{titletoc}
+\titlecontents{chapter}[0pt]{\vspace{3mm}\bf\addvspace{2pt}\filright}{\contentspush{\thecontentslabel\hspace{0.8em}}}{}{\titlerule*[8pt]{.}\contentspage}
+
+% 支持目录点击跳转
+\usepackage[colorlinks,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+
+% 设置 part 和 chapter 标题格式。
+\ctexset{
+	part/name= {第,卷},
+	part/number={\chinese{part}},
+	chapter/name={第,章},
+	chapter/number={\arabic{chapter}}
+}
+
+% 图片相关设置。
+\usepackage{graphicx}
+\graphicspath{{Images/}}
+
+% 注脚每页重新编号，避免编号过大。
+\usepackage[perpage]{footmisc}
+
+% 列表格式支持，列表项向右偏移。
+\usepackage{enumitem}
+
+% 代码块设置（带边框和行号）
+\usepackage{listings}
+\usepackage{xcolor}
+\lstset{
+    frame=single,
+    numbers=left,
+    basicstyle=\ttfamily\small,
+    breaklines=true,
+    numberstyle=\tiny\color{gray},
+    xleftmargin=2em,
+    framexleftmargin=1.5em,
+    framerule=0.4pt,
+    backgroundcolor=\color{gray!5},
+    showspaces=false,
+    showstringspaces=false
+}
+
+% 设置段落间距
+\setlength{\parskip}{0.8em plus 0.2em minus 0.1em}
+
+% 表格设置
+\usepackage{multirow}
+
+% 数学公式支持
+\usepackage{amsmath,amssymb}
+\usepackage{amsthm}
+\newtheorem{example}{例}
+
+% 几何图形支持
+\usepackage{tikz}
+
+\title{\heiti\zihao{0} 几何入门}
+\author{WangFei}
+\date{\today}
+
+\begin{document}
+
+\maketitle
+\tableofcontents
+
+\frontmatter
+\chapter{前言}
+
+几何是数学的重要分支，研究空间中的形状、大小、位置关系。本章将介绍小学和初中阶段的几何知识，包括基本图形、周长面积计算、三角形、四边形等核心内容。
+
+通过学习本章，您将掌握：
+\begin{itemize}[leftmargin=2cm]
+    \item 基本几何图形的认识
+    \item 平面直角坐标系
+    \item 图形的周长和面积计算
+    \item 三角形的性质和分类
+    \item 四边形的性质和分类
+    \item 圆的基本性质
+    \item 简单的几何变换
+\end{itemize}
+
+\mainmatter
+
+\part{基本图形}
+
+\chapter{点、线、面}
+\label{chap:point_line_plane}
+
+\section{点}
+
+点是几何中最基本的概念，表示位置，没有大小。
+
+在平面直角坐标系中，点用坐标表示：$(x, y)$
+
+\begin{tikzpicture}
+    \draw[->] (-2,0) -- (2,0) node[right] {$x$};
+    \draw[->] (0,-2) -- (0,2) node[above] {$y$};
+    \fill (1,1) circle (2pt) node[right] {$A(1,1)$};
+\end{tikzpicture}
+
+\section{线}
+
+\subsection{直线}
+
+直线没有端点，可以向两端无限延伸。
+
+两点确定一条直线。
+
+\subsection{射线}
+
+射线有一个端点，向一端无限延伸。
+
+\subsection{线段}
+
+线段有两个端点，有确定的长度。
+
+$$AB = \sqrt{(x_2 - x_1)^2 + (y_2 - y_1)^2}$$
+
+\section{角}
+
+\subsection{角的概念}
+
+由两条有公共端点的射线组成的图形叫做角。
+
+\begin{tikzpicture}
+    \draw (0,0) -- (2,0);
+    \draw (0,0) -- (1,1.5);
+    \node at (0.5,0.5) {$\theta$};
+\end{tikzpicture}
+
+\subsection{角的分类}
+
+\begin{table}[htbp]
+    \centering
+    \caption{角的分类}
+    \begin{tabular}{|p{3cm}|p{3cm}|p{5cm}|}
+        \hline
+        \textbf{类型} & \textbf{度数范围} & \textbf{特征} \\
+        \hline
+        锐角 & $0^\circ < \theta < 90^\circ$ & 小于直角 \\
+        \hline
+        直角 & $\theta = 90^\circ$ & 两条边垂直 \\
+        \hline
+        钝角 & $90^\circ < \theta < 180^\circ$ & 大于直角小于平角 \\
+        \hline
+        平角 & $\theta = 180^\circ$ & 两条边成一条直线 \\
+        \hline
+        周角 & $\theta = 360^\circ$ & 一条射线绕端点一周 \\
+        \hline
+    \end{tabular}
+\end{table}
+
+\section{平面直角坐标系}
+\label{sec:coordinate_system}
+
+\subsection{坐标系的概念}
+
+在平面内，做两条相互垂直的直线，交点是 $O$（称为原点）。把横的那条叫做横轴（$x$ 轴），把竖的那条叫做纵轴（$y$ 轴）。
+
+\begin{itemize}[leftmargin=2cm]
+    \item \textbf{$x$ 轴}：方向指向右方，右侧为正数，左侧为负数
+    \item \textbf{$y$ 轴}：方向是向上的，上面为正数，下面为负数
+\end{itemize}
+
+\begin{tikzpicture}
+    \draw[->] (-3,0) -- (3,0) node[right] {$x$};
+    \draw[->] (0,-3) -- (0,3) node[above] {$y$};
+    \fill (0,0) circle (2pt) node[below left] {$O$};
+    \node at (-3.5,2.5) {\textbf{第二象限}};
+    \node at (3.5,2.5) {\textbf{第一象限}};
+    \node at (-3.5,-2.5) {\textbf{第三象限}};
+    \node at (3.5,-2.5) {\textbf{第四象限}};
+\end{tikzpicture}
+
+\subsection{四个象限}
+
+平面直角坐标系把平面分为 4 个部分，叫做象限：
+
+\begin{table}[htbp]
+    \centering
+    \caption{四个象限的坐标特征}
+    \begin{tabular}{|p{3cm}|p{4cm}|p{4cm}|}
+        \hline
+        \textbf{象限} & \textbf{$x$ 坐标} & \textbf{$y$ 坐标} \\
+        \hline
+        第一象限 & 正（$+$） & 正（$+$） \\
+        \hline
+        第二象限 & 负（$-$） & 正（$+$） \\
+        \hline
+        第三象限 & 负（$-$） & 负（$-$） \\
+        \hline
+        第四象限 & 正（$+$） & 负（$-$） \\
+        \hline
+    \end{tabular}
+\end{table}
+
+注意：坐标轴上的点不属于任何象限。
+
+\subsection{点的坐标}
+
+在平面直角坐标系中，每个点都可以用一对有序数对 $(x, y)$ 来表示，叫做这个点的坐标。
+
+\begin{itemize}[leftmargin=2cm]
+    \item 第一个数 $x$ 叫做横坐标（或 $x$ 坐标）
+    \item 第二个数 $y$ 叫做纵坐标（或 $y$ 坐标）
+\end{itemize}
+
+\begin{tikzpicture}
+    \draw[->] (-3,0) -- (3,0) node[right] {$x$};
+    \draw[->] (0,-3) -- (0,3) node[above] {$y$};
+    \fill (0,0) circle (2pt) node[below left] {$O$};
+    \fill (2,1.5) circle (2pt) node[right] {$A(2, 1.5)$};
+    \fill (-1.5,2) circle (2pt) node[left] {$B(-1.5, 2)$};
+    \fill (-2,-1) circle (2pt) node[below left] {$C(-2, -1)$};
+    \fill (1.5,-2) circle (2pt) node[right] {$D(1.5, -2)$};
+\end{tikzpicture}
+
+\section{相交与平行}
+
+\subsection{相交线}
+
+两条直线相交于一点，形成对顶角和邻补角。
+
+\begin{itemize}[leftmargin=2cm]
+    \item \textbf{对顶角}：相等
+    \item \textbf{邻补角}：和为 $180^\circ$
+\end{itemize}
+
+\subsection{平行线}
+
+在同一平面内，不相交的两条直线叫做平行线。
+
+平行线的性质：
+\begin{itemize}[leftmargin=2cm]
+    \item 同位角相等
+    \item 内错角相等
+    \item 同旁内角互补
+\end{itemize}
+
+\chapter{三角形}
+\label{chap:triangle}
+
+\section{三角形的概念}
+
+由三条线段首尾顺次连接组成的图形叫做三角形。
+
+\begin{tikzpicture}
+    \draw (0,0) -- (3,0) -- (1.5,2) -- cycle;
+    \node at (1.5,-0.3) {$a$};
+    \node at (2.4,1) {$b$};
+    \node at (0.6,1) {$c$};
+\end{tikzpicture}
+
+\section{三角形的分类}
+
+\subsection{按边分类}
+
+\begin{itemize}[leftmargin=2cm]
+    \item \textbf{等边三角形}：三条边都相等
+    \item \textbf{等腰三角形}：两条边相等
+    \item \textbf{不等边三角形}：三条边都不相等
+\end{itemize}
+
+\subsection{按角分类}
+
+\begin{itemize}[leftmargin=2cm]
+    \item \textbf{锐角三角形}：三个角都是锐角
+    \item \textbf{直角三角形}：有一个角是直角
+    \item \textbf{钝角三角形}：有一个角是钝角
+\end{itemize}
+
+\section{三角形的性质}
+
+\begin{itemize}[leftmargin=2cm]
+    \item \textbf{内角和定理}：三角形内角和为 $180^\circ$
+    \item \textbf{外角定理}：三角形外角等于不相邻两个内角之和
+    \item \textbf{三角形不等式}：任意两边之和大于第三边
+\end{itemize}
+
+\section{三角形的周长和面积}
+
+\subsection{周长}
+
+$$C = a + b + c$$
+
+\subsection{面积}
+
+$$S = \frac{1}{2} \times \text{底} \times \text{高} = \frac{1}{2}ah$$
+
+\section{直角三角形}
+
+\subsection{勾股定理}
+
+直角三角形两直角边的平方和等于斜边的平方：
+
+$$a^2 + b^2 = c^2$$
+
+\begin{example}
+已知直角三角形两直角边分别为3和4，求斜边长度。
+解：$c = \sqrt{3^2 + 4^2} = \sqrt{9 + 16} = \sqrt{25} = 5$
+\end{example}
+
+\subsection{常见勾股数}
+
+\begin{itemize}[leftmargin=2cm]
+    \item 3, 4, 5
+    \item 5, 12, 13
+    \item 7, 24, 25
+    \item 8, 15, 17
+\end{itemize}
+
+\chapter{四边形}
+\label{chap:quadrilateral}
+
+\section{四边形的概念}
+
+由四条线段首尾顺次连接组成的图形叫做四边形。
+
+四边形内角和为 $360^\circ$。
+
+\section{平行四边形}
+
+\subsection{概念和性质}
+
+两组对边分别平行的四边形叫做平行四边形。
+
+性质：
+\begin{itemize}[leftmargin=2cm]
+    \item 对边平行且相等
+    \item 对角相等
+    \item 对角线互相平分
+\end{itemize}
+
+\begin{tikzpicture}
+    \draw (0,0) -- (3,0) -- (4,2) -- (1,2) -- cycle;
+\end{tikzpicture}
+
+\subsection{周长和面积}
+
+$$C = 2(a + b)$$
+$$S = \text{底} \times \text{高} = ah$$
+
+\section{矩形}
+
+\subsection{概念和性质}
+
+有一个角是直角的平行四边形叫做矩形。
+
+性质：
+\begin{itemize}[leftmargin=2cm]
+    \item 四个角都是直角
+    \item 对角线相等且互相平分
+\end{itemize}
+
+\subsection{周长和面积}
+
+$$C = 2(a + b)$$
+$$S = a \times b$$
+
+\section{正方形}
+
+\subsection{概念和性质}
+
+四条边都相等且四个角都是直角的四边形叫做正方形。
+
+性质：
+\begin{itemize}[leftmargin=2cm]
+    \item 四条边相等
+    \item 四个角都是直角
+    \item 对角线相等且互相垂直平分
+\end{itemize}
+
+\subsection{周长和面积}
+
+$$C = 4a$$
+$$S = a^2$$
+
+\section{梯形}
+
+\subsection{概念和性质}
+
+只有一组对边平行的四边形叫做梯形。
+
+\begin{tikzpicture}
+    \draw (0,0) -- (3,0) -- (2.5,1.5) -- (0.5,1.5) -- cycle;
+\end{tikzpicture}
+
+\subsection{周长和面积}
+
+$$S = \frac{1}{2} \times (\text{上底} + \text{下底}) \times \text{高} = \frac{1}{2}(a + b)h$$
+
+\part{圆}
+
+\chapter{圆的基本性质}
+\label{chap:circle}
+
+\section{圆的概念}
+
+平面内到定点的距离等于定长的点的集合叫做圆。
+
+\begin{itemize}[leftmargin=2cm]
+    \item \textbf{圆心}：定点，用 $O$ 表示
+    \item \textbf{半径}：定长，用 $r$ 表示
+    \item \textbf{直径}：通过圆心且两端在圆上的线段，$d = 2r$
+\end{itemize}
+
+\begin{tikzpicture}
+    \draw (0,0) circle (1.5);
+    \fill (0,0) circle (2pt) node[below] {$O$};
+    \draw (0,0) -- (1.5,0) node[right] {$r$};
+\end{tikzpicture}
+
+\section{圆的周长和面积}
+
+\subsection{周长}
+
+$$C = 2\pi r = \pi d$$
+
+其中 $\pi \approx 3.14159$
+
+\subsection{面积}
+
+$$S = \pi r^2$$
+
+\begin{example}
+已知圆的半径为5cm，求周长和面积。
+解：
+\begin{align*}
+C &= 2\pi \times 5 = 10\pi \approx 31.4 \text{cm} \\
+S &= \pi \times 5^2 = 25\pi \approx 78.5 \text{cm}^2
+\end{align*}
+\end{example}
+
+\section{扇形}
+
+\subsection{概念}
+
+由两条半径和一段弧组成的图形叫做扇形。
+
+\begin{tikzpicture}
+    \draw (0,0) circle (1.5);
+    \draw (0,0) -- (1.5,0);
+    \draw (0,0) -- (0.5,1.4);
+    \node at (0.5,0.5) {$\theta$};
+\end{tikzpicture}
+
+\subsection{弧长和面积}
+
+$$\text{弧长} = \frac{\theta}{360^\circ} \times 2\pi r$$
+$$\text{面积} = \frac{\theta}{360^\circ} \times \pi r^2$$
+
+\part{立体图形}
+
+\chapter{立体图形入门}
+\label{chap:solid_geometry}
+
+\section{常见立体图形}
+
+\begin{table}[htbp]
+    \centering
+    \caption{常见立体图形}
+    \begin{tabular}{|p{3cm}|p{4cm}|p{5cm}|}
+        \hline
+        \textbf{图形} & \textbf{特征} & \textbf{示例} \\
+        \hline
+        长方体 & 6个长方形面 & 书本、盒子 \\
+        \hline
+        正方体 & 6个正方形面 & 魔方、骰子 \\
+        \hline
+        圆柱 & 两个圆形底面和一个曲面 & 罐头、柱子 \\
+        \hline
+        圆锥 & 一个圆形底面和一个曲面 & 冰淇淋甜筒 \\
+        \hline
+        球 & 曲面围成 & 篮球、地球 \\
+        \hline
+    \end{tabular}
+\end{table}
+
+\section{长方体和正方体}
+
+\subsection{表面积}
+
+长方体：$S = 2(ab + bc + ac)$
+
+正方体：$S = 6a^2$
+
+\subsection{体积}
+
+长方体：$V = abc$
+
+正方体：$V = a^3$
+
+\section{圆柱和圆锥}
+
+\subsection{表面积}
+
+圆柱：$S = 2\pi r^2 + 2\pi rh$
+
+\subsection{体积}
+
+圆柱：$V = \pi r^2 h$
+
+圆锥：$V = \frac{1}{3}\pi r^2 h$
+
+\part{几何变换}
+
+\chapter{图形变换}
+\label{chap:transformations}
+
+\section{平移}
+
+将图形沿某一方向移动一定距离，不改变图形的形状和大小。
+
+\section{旋转}
+
+将图形绕某一点旋转一定角度，不改变图形的形状和大小。
+
+\section{轴对称}
+
+将图形沿某条直线折叠，直线两侧的部分能够完全重合。
+
+\section{中心对称}
+
+将图形绕某一点旋转 $180^\circ$ 后能与自身重合。
+
+\backmatter
+
+\end{document}

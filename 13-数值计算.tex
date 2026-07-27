@@ -1,0 +1,392 @@
+% =================================================
+% 文件: 数值计算.tex
+% 章节: 数学知识 - 数值计算
+% 版本: v1.0
+% =================================================
+
+\documentclass[12pt,UTF8]{ctexbook}
+
+% 设置纸张信息。
+\input{../Book/common/page}
+
+% 设置字体，并解决显示难检字问题。
+\xeCJKsetup{AutoFallBack=true}
+\setCJKfamilyfont{hei}{SimHei}
+\setCJKfamilyfont{kai}{KaiTi}
+
+% 目录 chapter 级别加点（.）。
+\usepackage{titletoc}
+\titlecontents{chapter}[0pt]{\vspace{3mm}\bf\addvspace{2pt}\filright}{\contentspush{\thecontentslabel\hspace{0.8em}}}{}{\titlerule*[8pt]{.}\contentspage}
+
+% 支持目录点击跳转
+\usepackage[colorlinks,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+
+% 设置 part 和 chapter 标题格式。
+\ctexset{
+	part/name= {第,卷},
+	part/number={\chinese{part}},
+	chapter/name={第,章},
+	chapter/number={\arabic{chapter}}
+}
+
+% 图片相关设置。
+\usepackage{graphicx}
+\graphicspath{{Images/}}
+
+% 注脚每页重新编号，避免编号过大。
+\usepackage[perpage]{footmisc}
+
+% 列表格式支持，列表项向右偏移。
+\usepackage{enumitem}
+
+% 代码块设置（带边框和行号）
+\usepackage{listings}
+\usepackage{xcolor}
+\lstset{
+    frame=single,
+    numbers=left,
+    basicstyle=\ttfamily\small,
+    breaklines=true,
+    numberstyle=\tiny\color{gray},
+    xleftmargin=2em,
+    framexleftmargin=1.5em,
+    framerule=0.4pt,
+    backgroundcolor=\color{gray!5},
+    showspaces=false,
+    showstringspaces=false
+}
+
+% 设置段落间距
+\setlength{\parskip}{0.8em plus 0.2em minus 0.1em}
+
+% 表格设置
+\usepackage{multirow}
+
+% 数学公式支持
+\usepackage{amsmath,amssymb}
+
+\title{\heiti\zihao{0} 数值计算}
+\author{WangFei}
+\date{\today}
+
+\begin{document}
+
+\maketitle
+\tableofcontents
+
+\frontmatter
+\chapter{前言}
+
+数值计算是研究用计算机求解数学问题的数值方法的学科，广泛应用于科学计算和工程技术中。本章将介绍大学阶段的数值计算知识，包括误差分析、方程求解、插值与拟合、数值积分等核心内容。
+
+通过学习本章，您将掌握：
+\begin{itemize}[leftmargin=2cm]
+    \item 数值计算中的误差分析
+    \item 方程求根的数值方法
+    \item 插值与曲线拟合方法
+    \item 数值积分的计算方法
+    \item 常微分方程的数值解法
+\end{itemize}
+
+\mainmatter
+
+\part{误差分析}
+
+\chapter{误差的概念}
+\label{chap:error_concept}
+
+\section{误差的来源}
+
+\begin{itemize}[leftmargin=2cm]
+    \item \textbf{模型误差}：数学模型与实际问题的差异
+    \item \textbf{观测误差}：测量数据的误差
+    \item \textbf{截断误差}：近似方法产生的误差
+    \item \textbf{舍入误差}：计算机有限字长产生的误差
+\end{itemize}
+
+\section{误差的度量}
+
+\subsection{绝对误差}
+
+$$e = x^* - x$$
+
+其中 $x$ 是准确值，$x^*$ 是近似值。
+
+绝对误差限：$|e| \leq \epsilon$
+
+\subsection{相对误差}
+
+$$e_r = \frac{e}{x} = \frac{x^* - x}{x}$$
+
+相对误差限：$|e_r| \leq \epsilon_r$
+
+\section{有效数字}
+
+如果近似值 $x^*$ 的绝对误差不超过某一位的半个单位，则称该位为有效数字。
+
+例如：$x^* = 3.1416$，若 $|x^* - x| \leq 0.5 \times 10^{-4}$，则有5位有效数字。
+
+\chapter{数值稳定性}
+\label{chap:numerical_stability}
+
+\section{数值稳定性的概念}
+
+如果计算过程中误差不会无限增长，则称该算法是数值稳定的；否则是数值不稳定的。
+
+\section{避免数值不稳定的方法}
+
+\begin{itemize}[leftmargin=2cm]
+    \item 避免两个相近数相减
+    \item 避免大数吃小数
+    \item 选择合适的算法
+\end{itemize}
+
+\begin{example}
+计算 $f(x) = \frac{1 - \cos x}{x^2}$，当 $x$ 很小时。
+直接计算会出现 $1 - \cos x \approx 0$，导致精度损失。
+利用恒等式：$\frac{1 - \cos x}{x^2} = \frac{\sin^2 x}{x^2(1 + \cos x)}$，可以避免相近数相减。
+\end{example}
+
+\part{方程求根}
+
+\chapter{二分法}
+\label{chap:bisection_method}
+
+\section{二分法的原理}
+
+若 $f(x)$ 在 $[a, b]$ 上连续，且 $f(a)f(b) < 0$，则存在 $\xi \in (a, b)$，使得 $f(\xi) = 0$。
+
+二分法通过不断将区间二等分，逐步逼近根。
+
+\section{算法步骤}
+
+\begin{enumerate}[leftmargin=2cm]
+    \item 计算 $c = \frac{a + b}{2}$
+    \item 若 $f(c) = 0$，则 $c$ 是根
+    \item 若 $f(a)f(c) < 0$，则根在 $[a, c]$，令 $b = c$
+    \item 若 $f(c)f(b) < 0$，则根在 $[c, b]$，令 $a = c$
+    \item 重复步骤1-4，直到 $|b - a| < \epsilon$
+\end{enumerate}
+
+\begin{example}
+用二分法求 $f(x) = x^2 - 2 = 0$ 在 $[1, 2]$ 内的根，精度 $\epsilon = 0.01$。
+解：
+\begin{align*}
+a_0 = 1, b_0 = 2, c_0 = 1.5, f(1.5) = 0.25 > 0 \\
+a_1 = 1, b_1 = 1.5, c_1 = 1.25, f(1.25) = -0.4375 < 0 \\
+a_2 = 1.25, b_2 = 1.5, c_2 = 1.375, f(1.375) = -0.109375 < 0 \\
+a_3 = 1.375, b_3 = 1.5, c_3 = 1.4375, f(1.4375) = 0.06640625 > 0 \\
+a_4 = 1.375, b_4 = 1.4375, c_4 = 1.40625, f(1.40625) = -0.0224609375 < 0 \\
+a_5 = 1.40625, b_5 = 1.4375, c_5 = 1.421875, f(1.421875) = 0.021728515625 > 0 \\
+a_6 = 1.40625, b_6 = 1.421875, |b_6 - a_6| = 0.015625 > 0.01 \\
+a_7 = 1.4140625, b_7 = 1.421875, |b_7 - a_7| = 0.0078125 < 0.01
+\end{align*}
+近似根为 $1.4140625$。
+\end{example}
+
+\chapter{牛顿迭代法}
+\label{chap:newton_method}
+
+\section{牛顿迭代法的原理}
+
+利用泰勒展开近似：$f(x) \approx f(x_0) + f'(x_0)(x - x_0)$
+
+令 $f(x) = 0$，得 $x \approx x_0 - \frac{f(x_0)}{f'(x_0)}$
+
+迭代公式：$x_{n+1} = x_n - \frac{f(x_n)}{f'(x_n)}$
+
+\section{收敛性}
+
+牛顿迭代法在根的附近是二次收敛的。
+
+\section{算法步骤}
+
+\begin{enumerate}[leftmargin=2cm]
+    \item 给定初始值 $x_0$
+    \item 计算 $x_{n+1} = x_n - \frac{f(x_n)}{f'(x_n)}$
+    \item 若 $|x_{n+1} - x_n| < \epsilon$，则停止
+    \item 否则，令 $n = n + 1$，返回步骤2
+\end{enumerate}
+
+\begin{example}
+用牛顿迭代法求 $f(x) = x^2 - 2 = 0$ 的根，初始值 $x_0 = 1$，精度 $\epsilon = 0.0001$。
+解：$f'(x) = 2x$
+\begin{align*}
+x_1 = 1 - \frac{1 - 2}{2} = 1.5 \\
+x_2 = 1.5 - \frac{2.25 - 2}{3} = 1.416667 \\
+x_3 = 1.416667 - \frac{2.006944 - 2}{2.833333} = 1.414216 \\
+x_4 = 1.414216 - \frac{2.000006 - 2}{2.828431} = 1.414214 \\
+|x_4 - x_3| = 0.000002 < 0.0001
+\end{align*}
+近似根为 $1.414214$。
+\end{example}
+
+\part{插值与拟合}
+
+\chapter{多项式插值}
+\label{chap:polynomial_interpolation}
+
+\section{插值的概念}
+
+给定 $n+1$ 个点 $(x_0, y_0), (x_1, y_1), \dots, (x_n, y_n)$，求一个多项式 $P_n(x)$，使得 $P_n(x_i) = y_i$。
+
+\section{Lagrange插值}
+
+Lagrange插值多项式：
+
+$$L_n(x) = \sum_{i=0}^{n} y_i l_i(x)$$
+
+其中 $l_i(x) = \prod_{j=0, j \neq i}^{n} \frac{x - x_j}{x_i - x_j}$ 是Lagrange基函数。
+
+\begin{example}
+求过点 $(0, 0), (1, 1), (2, 4)$ 的二次插值多项式。
+解：
+\begin{align*}
+l_0(x) = \frac{(x-1)(x-2)}{(0-1)(0-2)} = \frac{(x-1)(x-2)}{2} \\
+l_1(x) = \frac{(x-0)(x-2)}{(1-0)(1-2)} = -x(x-2) \\
+l_2(x) = \frac{(x-0)(x-1)}{(2-0)(2-1)} = \frac{x(x-1)}{2} \\
+L_2(x) = 0 \times l_0(x) + 1 \times l_1(x) + 4 \times l_2(x) = -x(x-2) + 2x(x-1) = x^2
+\end{align*}
+\end{example}
+
+\section{Newton插值}
+
+Newton插值多项式：
+
+$$N_n(x) = f[x_0] + f[x_0, x_1](x - x_0) + f[x_0, x_1, x_2](x - x_0)(x - x_1) + \dots$$
+
+其中 $f[x_i, x_j, \dots, x_k]$ 是差商。
+
+差商表：
+
+\begin{table}[htbp]
+    \centering
+    \begin{tabular}{|c|c|c|c|c|}
+        \hline
+        $x_i$ & $f[x_i]$ & $f[x_i, x_{i+1}]$ & $f[x_i, x_{i+1}, x_{i+2}]$ & $\dots$ \\
+        \hline
+        $x_0$ & $f(x_0)$ & & & \\
+        \hline
+        $x_1$ & $f(x_1)$ & $f[x_0, x_1]$ & & \\
+        \hline
+        $x_2$ & $f(x_2)$ & $f[x_1, x_2]$ & $f[x_0, x_1, x_2]$ & \\
+        \hline
+        $\vdots$ & $\vdots$ & $\vdots$ & $\vdots$ & $\ddots$ \\
+        \hline
+    \end{tabular}
+\end{table}
+
+\chapter{曲线拟合}
+\label{chap:curve_fitting}
+
+\section{最小二乘法}
+
+给定 $n$ 个点 $(x_i, y_i)$，求函数 $y = \varphi(x)$，使得 $\sum_{i=1}^{n} (y_i - \varphi(x_i))^2$ 最小。
+
+\section{线性拟合}
+
+设拟合函数为 $y = a_0 + a_1x$，则：
+
+$$\sum_{i=1}^{n} (y_i - a_0 - a_1x_i)^2 \to \min$$
+
+正规方程组：
+
+$$\begin{cases}
+n a_0 + \left(\sum x_i\right) a_1 = \sum y_i \\
+\left(\sum x_i\right) a_0 + \left(\sum x_i^2\right) a_1 = \sum x_i y_i
+\end{cases}$$
+
+\begin{example}
+用最小二乘法拟合点 $(1, 1), (2, 2), (3, 2.5), (4, 3.5)$。
+解：设 $y = a_0 + a_1x$
+$$\sum x_i = 10, \sum y_i = 9, \sum x_i^2 = 30, \sum x_i y_i = 25$$
+正规方程组：$\begin{cases} 4a_0 + 10a_1 = 9 \\ 10a_0 + 30a_1 = 25 \end{cases}$
+解得 $a_0 = 0.5$，$a_1 = 0.7$
+拟合函数：$y = 0.5 + 0.7x$
+\end{example}
+
+\part{数值积分}
+
+\chapter{数值积分}
+\label{chap:numerical_integration}
+
+\section{数值积分的概念}
+
+用数值方法计算定积分 $\int_{a}^{b} f(x)dx$。
+
+\section{梯形公式}
+
+$$\int_{a}^{b} f(x)dx \approx \frac{b - a}{2}[f(a) + f(b)]$$
+
+\section{Simpson公式}
+
+$$\int_{a}^{b} f(x)dx \approx \frac{b - a}{6}\left[f(a) + 4f\left(\frac{a+b}{2}\right) + f(b)\right]$$
+
+\section{复化求积法}
+
+将区间 $[a, b]$ 分成 $n$ 个子区间，在每个子区间上应用基本公式。
+
+复化梯形公式：
+
+$$T_n = \frac{h}{2}\left[f(a) + 2\sum_{k=1}^{n-1} f(x_k) + f(b)\right]$$
+
+其中 $h = \frac{b - a}{n}$，$x_k = a + kh$。
+
+\part{常微分方程数值解法}
+
+\chapter{Euler方法}
+\label{chap:euler_method}
+
+\section{Euler方法}
+
+对于初值问题 $\frac{dy}{dx} = f(x, y)$，$y(x_0) = y_0$，Euler方法为：
+
+$$y_{n+1} = y_n + h f(x_n, y_n)$$
+
+其中 $h$ 是步长，$x_n = x_0 + nh$。
+
+\section{改进的Euler方法}
+
+$$\begin{cases}
+\tilde{y}_{n+1} = y_n + h f(x_n, y_n) \\
+y_{n+1} = y_n + \frac{h}{2}[f(x_n, y_n) + f(x_{n+1}, \tilde{y}_{n+1})]
+\end{cases}$$
+
+\begin{example}
+用Euler方法求解 $\frac{dy}{dx} = y$，$y(0) = 1$，步长 $h = 0.1$，计算 $y(0.3)$。
+解：
+\begin{align*}
+y_0 = 1, x_0 = 0 \\
+y_1 = y_0 + h f(x_0, y_0) = 1 + 0.1 \times 1 = 1.1 \\
+y_2 = y_1 + h f(x_1, y_1) = 1.1 + 0.1 \times 1.1 = 1.21 \\
+y_3 = y_2 + h f(x_2, y_2) = 1.21 + 0.1 \times 1.21 = 1.331
+\end{align*}
+精确解 $y(0.3) = e^{0.3} \approx 1.34986$。
+\end{example}
+
+\chapter{Runge-Kutta方法}
+\label{chap:runge_kutta}
+
+\section{二阶Runge-Kutta方法}
+
+$$\begin{cases}
+k_1 = h f(x_n, y_n) \\
+k_2 = h f(x_n + \frac{h}{2}, y_n + \frac{k_1}{2}) \\
+y_{n+1} = y_n + k_2
+\end{cases}$$
+
+\section{四阶Runge-Kutta方法}
+
+$$\begin{cases}
+k_1 = h f(x_n, y_n) \\
+k_2 = h f(x_n + \frac{h}{2}, y_n + \frac{k_1}{2}) \\
+k_3 = h f(x_n + \frac{h}{2}, y_n + \frac{k_2}{2}) \\
+k_4 = h f(x_n + h, y_n + k_3) \\
+y_{n+1} = y_n + \frac{1}{6}(k_1 + 2k_2 + 2k_3 + k_4)
+\end{cases}$$
+
+四阶Runge-Kutta方法是最常用的微分方程数值解法，具有四阶精度。
+
+\backmatter
+
+\end{document}

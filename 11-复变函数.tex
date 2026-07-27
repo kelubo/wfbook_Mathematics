@@ -1,0 +1,357 @@
+% =================================================
+% 文件: 复变函数.tex
+% 章节: 数学知识 - 复变函数
+% 版本: v1.0
+% =================================================
+
+\documentclass[12pt,UTF8]{ctexbook}
+
+% 设置纸张信息。
+\input{../Book/common/page}
+
+% 设置字体，并解决显示难检字问题。
+\xeCJKsetup{AutoFallBack=true}
+\setCJKfamilyfont{hei}{SimHei}
+\setCJKfamilyfont{kai}{KaiTi}
+
+% 目录 chapter 级别加点（.）。
+\usepackage{titletoc}
+\titlecontents{chapter}[0pt]{\vspace{3mm}\bf\addvspace{2pt}\filright}{\contentspush{\thecontentslabel\hspace{0.8em}}}{}{\titlerule*[8pt]{.}\contentspage}
+
+% 支持目录点击跳转
+\usepackage[colorlinks,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+
+% 设置 part 和 chapter 标题格式。
+\ctexset{
+	part/name= {第,卷},
+	part/number={\chinese{part}},
+	chapter/name={第,章},
+	chapter/number={\arabic{chapter}}
+}
+
+% 图片相关设置。
+\usepackage{graphicx}
+\graphicspath{{Images/}}
+
+% 注脚每页重新编号，避免编号过大。
+\usepackage[perpage]{footmisc}
+
+% 列表格式支持，列表项向右偏移。
+\usepackage{enumitem}
+
+% 代码块设置（带边框和行号）
+\usepackage{listings}
+\usepackage{xcolor}
+\lstset{
+    frame=single,
+    numbers=left,
+    basicstyle=\ttfamily\small,
+    breaklines=true,
+    numberstyle=\tiny\color{gray},
+    xleftmargin=2em,
+    framexleftmargin=1.5em,
+    framerule=0.4pt,
+    backgroundcolor=\color{gray!5},
+    showspaces=false,
+    showstringspaces=false
+}
+
+% 设置段落间距
+\setlength{\parskip}{0.8em plus 0.2em minus 0.1em}
+
+% 表格设置
+\usepackage{multirow}
+
+% 数学公式支持
+\usepackage{amsmath,amssymb}
+
+\title{\heiti\zihao{0} 复变函数}
+\author{WangFei}
+\date{\today}
+
+\begin{document}
+
+\maketitle
+\tableofcontents
+
+\frontmatter
+\chapter{前言}
+
+复变函数是研究复数域上函数的数学分支，广泛应用于物理学、工程学和数学的其他领域。本章将介绍大学阶段的复变函数知识，包括复数、解析函数、复积分、级数展开、留数等核心内容。
+
+通过学习本章，您将掌握：
+\begin{itemize}[leftmargin=2cm]
+    \item 复数的概念和运算
+    \item 解析函数的定义和性质
+    \item 复积分的计算方法
+    \item Taylor级数和Laurent级数展开
+    \item 留数定理及其应用
+\end{itemize}
+
+\mainmatter
+
+\part{复数}
+
+\chapter{复数的概念}
+\label{chap:complex_numbers}
+
+\section{复数的定义}
+
+复数 $z$ 可以表示为：
+
+$$z = x + iy$$
+
+其中 $x$ 是实部，记为 $\text{Re}(z)$；$y$ 是虚部，记为 $\text{Im}(z)$；$i$ 是虚数单位，满足 $i^2 = -1$。
+
+\section{复数的表示方法}
+
+\subsection{代数形式}
+
+$$z = x + iy$$
+
+\subsection{三角形式}
+
+$$z = r(\cos\theta + i\sin\theta)$$
+
+其中 $r = |z| = \sqrt{x^2 + y^2}$ 是复数的模，$\theta = \arg(z)$ 是复数的辐角。
+
+\subsection{指数形式}
+
+$$z = re^{i\theta}$$
+
+这是利用欧拉公式：$e^{i\theta} = \cos\theta + i\sin\theta$
+
+\section{复数的运算}
+
+\subsection{加法和减法}
+
+$$(x_1 + iy_1) \pm (x_2 + iy_2) = (x_1 \pm x_2) + i(y_1 \pm y_2)$$
+
+\subsection{乘法}
+
+$$(x_1 + iy_1)(x_2 + iy_2) = (x_1x_2 - y_1y_2) + i(x_1y_2 + x_2y_1)$$
+
+三角形式乘法：$r_1e^{i\theta_1} \cdot r_2e^{i\theta_2} = r_1r_2e^{i(\theta_1+\theta_2)}$
+
+\subsection{除法}
+
+$$\frac{x_1 + iy_1}{x_2 + iy_2} = \frac{(x_1 + iy_1)(x_2 - iy_2)}{x_2^2 + y_2^2}$$
+
+三角形式除法：$\frac{r_1e^{i\theta_1}}{r_2e^{i\theta_2}} = \frac{r_1}{r_2}e^{i(\theta_1-\theta_2)}$
+
+\section{复数的幂和根}
+
+De Moivre公式：$(r(\cos\theta + i\sin\theta))^n = r^n(\cos n\theta + i\sin n\theta)$
+
+$n$ 次方根：$\sqrt[n]{r(\cos\theta + i\sin\theta)} = \sqrt[n]{r}\left(\cos\frac{\theta + 2k\pi}{n} + i\sin\frac{\theta + 2k\pi}{n}\right)$，$k = 0, 1, \dots, n-1$
+
+\chapter{复变函数}
+\label{chap:complex_functions}
+
+\section{复变函数的定义}
+
+复变函数 $w = f(z)$ 是从复数域到复数域的映射。
+
+可以表示为：$w = u(x, y) + iv(x, y)$
+
+其中 $u(x, y)$ 和 $v(x, y)$ 是二元实函数。
+
+\section{极限与连续}
+
+极限：$\lim_{z \to z_0} f(z) = A \iff \forall \epsilon > 0, \exists \delta > 0, \forall z: 0 < |z - z_0| < \delta \Rightarrow |f(z) - A| < \epsilon$
+
+连续：$\lim_{z \to z_0} f(z) = f(z_0)$
+
+\part{解析函数}
+
+\chapter{解析函数}
+\label{chap:analytic_functions}
+
+\section{导数的定义}
+
+$$f'(z_0) = \lim_{\Delta z \to 0} \frac{f(z_0 + \Delta z) - f(z_0)}{\Delta z}$$
+
+如果导数存在，则称 $f(z)$ 在 $z_0$ 处可导。
+
+\section{解析函数的定义}
+
+如果 $f(z)$ 在 $z_0$ 的某个邻域内处处可导，则称 $f(z)$ 在 $z_0$ 处解析。
+
+如果 $f(z)$ 在区域 $D$ 内处处解析，则称 $f(z)$ 在 $D$ 内解析。
+
+\section{Cauchy-Riemann方程}
+
+函数 $f(z) = u(x, y) + iv(x, y)$ 在点 $z$ 处可导的充要条件是：
+
+$$\frac{\partial u}{\partial x} = \frac{\partial v}{\partial y}, \quad \frac{\partial u}{\partial y} = -\frac{\partial v}{\partial x}$$
+
+导数：$f'(z) = \frac{\partial u}{\partial x} + i\frac{\partial v}{\partial x} = \frac{\partial v}{\partial y} - i\frac{\partial u}{\partial y}$
+
+\begin{example}
+判断 $f(z) = z^2$ 是否解析。
+解：$f(z) = (x + iy)^2 = x^2 - y^2 + i2xy$
+$u = x^2 - y^2$，$v = 2xy$
+$\frac{\partial u}{\partial x} = 2x$，$\frac{\partial v}{\partial y} = 2x$
+$\frac{\partial u}{\partial y} = -2y$，$\frac{\partial v}{\partial x} = 2y$
+满足Cauchy-Riemann方程，所以 $f(z)$ 解析。
+\end{example}
+
+\chapter{初等解析函数}
+\label{chap:elementary_functions}
+
+\section{指数函数}
+
+$$e^z = e^{x+iy} = e^x(\cos y + i\sin y)$$
+
+性质：$e^{z_1 + z_2} = e^{z_1}e^{z_2}$，周期为 $2\pi i$
+
+\section{对数函数}
+
+$$\ln z = \ln|z| + i\arg(z)$$
+
+对数函数是多值函数。
+
+\section{三角函数}
+
+$$\sin z = \frac{e^{iz} - e^{-iz}}{2i}$$
+$$\cos z = \frac{e^{iz} + e^{-iz}}{2}$$
+
+性质：$\sin^2 z + \cos^2 z = 1$，$\sin(z + 2\pi) = \sin z$
+
+\section{幂函数}
+
+$$z^\alpha = e^{\alpha \ln z}$$
+
+当 $\alpha$ 是整数时，$z^\alpha$ 是单值函数；否则是多值函数。
+
+\part{复积分}
+
+\chapter{复积分}
+\label{chap:complex_integral}
+
+\section{复积分的定义}
+
+$$\int_{C} f(z)dz = \lim_{n \to \infty} \sum_{k=1}^{n} f(\xi_k)\Delta z_k$$
+
+其中 $C$ 是复平面上的光滑曲线。
+
+\section{复积分的计算}
+
+$$\int_{C} f(z)dz = \int_{a}^{b} f(z(t))z'(t)dt$$
+
+其中 $z(t) = x(t) + iy(t)$ 是曲线 $C$ 的参数方程。
+
+\chapter{Cauchy积分定理}
+\label{chap:cauchy_integral_theorem}
+
+\section{Cauchy积分定理}
+
+如果 $f(z)$ 在单连通区域 $D$ 内解析，$C$ 是 $D$ 内的简单闭曲线，则：
+
+$$\int_{C} f(z)dz = 0$$
+
+\section{Cauchy积分公式}
+
+如果 $f(z)$ 在区域 $D$ 内解析，$C$ 是 $D$ 内的简单闭曲线，$z_0$ 是 $C$ 内部的点，则：
+
+$$f(z_0) = \frac{1}{2\pi i} \int_{C} \frac{f(z)}{z - z_0}dz$$
+
+高阶导数公式：
+
+$$f^{(n)}(z_0) = \frac{n!}{2\pi i} \int_{C} \frac{f(z)}{(z - z_0)^{n+1}}dz$$
+
+\part{级数展开}
+
+\chapter{Taylor级数}
+\label{chap:taylor_series}
+
+\section{Taylor级数展开}
+
+如果 $f(z)$ 在 $z_0$ 的邻域内解析，则 $f(z)$ 可以展开为幂级数：
+
+$$f(z) = \sum_{n=0}^{\infty} \frac{f^{(n)}(z_0)}{n!}(z - z_0)^n$$
+
+收敛半径：$R = \min\{|z - z_0| \mid z \text{是} f(z) \text{的奇点}\}$
+
+\section{常用函数的Taylor展开}
+
+\begin{align*}
+e^z &= \sum_{n=0}^{\infty} \frac{z^n}{n!}, \quad |z| < \infty \\
+\sin z &= \sum_{n=0}^{\infty} \frac{(-1)^n z^{2n+1}}{(2n+1)!}, \quad |z| < \infty \\
+\cos z &= \sum_{n=0}^{\infty} \frac{(-1)^n z^{2n}}{(2n)!}, \quad |z| < \infty \\
+\frac{1}{1 - z} &= \sum_{n=0}^{\infty} z^n, \quad |z| < 1
+\end{align*}
+
+\chapter{Laurent级数}
+\label{chap:laurent_series}
+
+\section{Laurent级数展开}
+
+如果 $f(z)$ 在圆环域 $R_1 < |z - z_0| < R_2$ 内解析，则 $f(z)$ 可以展开为Laurent级数：
+
+$$f(z) = \sum_{n=-\infty}^{\infty} c_n (z - z_0)^n$$
+
+其中 $c_n = \frac{1}{2\pi i} \int_{C} \frac{f(\zeta)}{(\zeta - z_0)^{n+1}}d\zeta$
+
+\section{孤立奇点}
+
+\begin{table}[htbp]
+    \centering
+    \caption{孤立奇点的分类}
+    \begin{tabular}{|p{3cm}|p{8cm}|}
+        \hline
+        \textbf{类型} & \textbf{定义} \\
+        \hline
+        可去奇点 & Laurent级数中没有负幂项 \\
+        \hline
+        极点 & Laurent级数中有有限个负幂项 \\
+        \hline
+        本性奇点 & Laurent级数中有无限个负幂项 \\
+        \hline
+    \end{tabular}
+\end{table}
+
+\part{留数定理}
+
+\chapter{留数}
+\label{chap:residues}
+
+\section{留数的定义}
+
+函数 $f(z)$ 在孤立奇点 $z_0$ 处的留数是Laurent级数中 $(z - z_0)^{-1}$ 的系数：
+
+$$\text{Res}[f(z), z_0] = c_{-1}$$
+
+\section{留数的计算}
+
+\begin{itemize}[leftmargin=2cm]
+    \item \textbf{可去奇点}：$\text{Res}[f(z), z_0] = 0$
+    \item \textbf{一阶极点}：$\text{Res}[f(z), z_0] = \lim_{z \to z_0} (z - z_0)f(z)$
+    \item \textbf{高阶极点}：$\text{Res}[f(z), z_0] = \frac{1}{(m-1)!} \lim_{z \to z_0} \frac{d^{m-1}}{dz^{m-1}} [(z - z_0)^m f(z)]$
+\end{itemize}
+
+\chapter{留数定理}
+\label{chap:residue_theorem}
+
+\section{留数定理}
+
+如果 $f(z)$ 在简单闭曲线 $C$ 内部除有限个孤立奇点 $z_1, z_2, \dots, z_n$ 外解析，则：
+
+$$\int_{C} f(z)dz = 2\pi i \sum_{k=1}^{n} \text{Res}[f(z), z_k]$$
+
+\section{留数定理的应用}
+
+\subsection{计算实积分}
+
+利用留数定理可以计算一些难以用实分析方法计算的积分。
+
+\begin{example}
+计算 $\int_{-\infty}^{\infty} \frac{dx}{x^2 + 1}$。
+解：考虑函数 $f(z) = \frac{1}{z^2 + 1}$，在上半平面有一个一阶极点 $z = i$
+$\text{Res}[f(z), i] = \lim_{z \to i} (z - i)\frac{1}{(z - i)(z + i)} = \frac{1}{2i}$
+$\int_{-\infty}^{\infty} \frac{dx}{x^2 + 1} = 2\pi i \times \frac{1}{2i} = \pi$
+\end{example}
+
+\backmatter
+
+\end{document}

@@ -1,0 +1,358 @@
+% =================================================
+% 文件: 微分方程.tex
+% 章节: 数学知识 - 微分方程
+% 版本: v1.0
+% =================================================
+
+\documentclass[12pt,UTF8]{ctexbook}
+
+% 设置纸张信息。
+\input{../Book/common/page}
+
+% 设置字体，并解决显示难检字问题。
+\xeCJKsetup{AutoFallBack=true}
+\setCJKfamilyfont{hei}{SimHei}
+\setCJKfamilyfont{kai}{KaiTi}
+
+% 目录 chapter 级别加点（.）。
+\usepackage{titletoc}
+\titlecontents{chapter}[0pt]{\vspace{3mm}\bf\addvspace{2pt}\filright}{\contentspush{\thecontentslabel\hspace{0.8em}}}{}{\titlerule*[8pt]{.}\contentspage}
+
+% 支持目录点击跳转
+\usepackage[colorlinks,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+
+% 设置 part 和 chapter 标题格式。
+\ctexset{
+	part/name= {第,卷},
+	part/number={\chinese{part}},
+	chapter/name={第,章},
+	chapter/number={\arabic{chapter}}
+}
+
+% 图片相关设置。
+\usepackage{graphicx}
+\graphicspath{{Images/}}
+
+% 注脚每页重新编号，避免编号过大。
+\usepackage[perpage]{footmisc}
+
+% 列表格式支持，列表项向右偏移。
+\usepackage{enumitem}
+
+% 代码块设置（带边框和行号）
+\usepackage{listings}
+\usepackage{xcolor}
+\lstset{
+    frame=single,
+    numbers=left,
+    basicstyle=\ttfamily\small,
+    breaklines=true,
+    numberstyle=\tiny\color{gray},
+    xleftmargin=2em,
+    framexleftmargin=1.5em,
+    framerule=0.4pt,
+    backgroundcolor=\color{gray!5},
+    showspaces=false,
+    showstringspaces=false
+}
+
+% 设置段落间距
+\setlength{\parskip}{0.8em plus 0.2em minus 0.1em}
+
+% 表格设置
+\usepackage{multirow}
+
+% 数学公式支持
+\usepackage{amsmath,amssymb}
+
+\title{\heiti\zihao{0} 微分方程}
+\author{WangFei}
+\date{\today}
+
+\begin{document}
+
+\maketitle
+\tableofcontents
+
+\frontmatter
+\chapter{前言}
+
+微分方程是研究函数变化规律的数学分支，广泛应用于物理学、工程学、生物学等领域。本章将介绍大学阶段的微分方程知识，包括常微分方程、偏微分方程、求解方法等核心内容。
+
+通过学习本章，您将掌握：
+\begin{itemize}[leftmargin=2cm]
+    \item 微分方程的基本概念和分类
+    \item 一阶微分方程的解法
+    \item 高阶线性微分方程的解法
+    \item 微分方程的应用
+\end{itemize}
+
+\mainmatter
+
+\part{微分方程基础}
+
+\chapter{微分方程的概念}
+\label{chap:diff_eq_concept}
+
+\section{微分方程的定义}
+
+含有未知函数及其导数（或微分）的方程称为微分方程。
+
+例如：
+\begin{align*}
+\frac{dy}{dx} &= x^2 + y \\
+\frac{d^2y}{dx^2} + 4y &= 0 \\
+\frac{\partial u}{\partial t} &= a^2 \frac{\partial^2 u}{\partial x^2}
+\end{align*}
+
+\section{微分方程的分类}
+
+\begin{table}[htbp]
+    \centering
+    \caption{微分方程的分类}
+    \begin{tabular}{|p{3cm}|p{8cm}|}
+        \hline
+        \textbf{分类标准} & \textbf{类型} \\
+        \hline
+        自变量个数 & 常微分方程（一个自变量）、偏微分方程（多个自变量） \\
+        \hline
+        未知函数阶数 & 一阶、二阶、$n$ 阶 \\
+        \hline
+        线性性 & 线性微分方程、非线性微分方程 \\
+        \hline
+        齐次性 & 齐次微分方程、非齐次微分方程 \\
+        \hline
+    \end{tabular}
+\end{table}
+
+\section{微分方程的解}
+
+\begin{itemize}[leftmargin=2cm]
+    \item \textbf{通解}：含有 $n$ 个独立任意常数的解（$n$ 阶方程）
+    \item \textbf{特解}：确定了任意常数的解
+    \item \textbf{初始条件}：确定任意常数的条件
+\end{itemize}
+
+\begin{example}
+验证 $y = Ce^x$ 是方程 $\frac{dy}{dx} = y$ 的通解。
+解：$\frac{dy}{dx} = Ce^x = y$，满足方程，且含有一个任意常数 $C$，所以是通解。
+\end{example}
+
+\part{一阶微分方程}
+
+\chapter{可分离变量的方程}
+\label{chap:separable_equations}
+
+\section{可分离变量方程的形式}
+
+$$\frac{dy}{dx} = f(x)g(y)$$
+
+或写成：$g(y)dy = f(x)dx$
+
+\section{解法}
+
+两边积分：
+
+$$\int g(y)dy = \int f(x)dx + C$$
+
+\begin{example}
+解方程 $\frac{dy}{dx} = 2xy$。
+解：分离变量得 $\frac{dy}{y} = 2xdx$
+两边积分：$\int \frac{dy}{y} = \int 2xdx$
+$\ln|y| = x^2 + C$
+$y = Ce^{x^2}$
+\end{example}
+
+\chapter{齐次方程}
+\label{chap:homogeneous_equations}
+
+\section{齐次方程的形式}
+
+$$\frac{dy}{dx} = f\left(\frac{y}{x}\right)$$
+
+\section{解法}
+
+令 $u = \frac{y}{x}$，则 $y = ux$，$\frac{dy}{dx} = u + x\frac{du}{dx}$
+
+代入方程得：$u + x\frac{du}{dx} = f(u)$
+
+分离变量：$\frac{du}{f(u) - u} = \frac{dx}{x}$
+
+\begin{example}
+解方程 $\frac{dy}{dx} = \frac{y}{x} + \tan\frac{y}{x}$。
+解：令 $u = \frac{y}{x}$，则 $\frac{dy}{dx} = u + x\frac{du}{dx}$
+$u + x\frac{du}{dx} = u + \tan u$
+$x\frac{du}{dx} = \tan u$
+$\frac{\cos u}{\sin u}du = \frac{dx}{x}$
+积分得：$\ln|\sin u| = \ln|x| + C$
+$\sin\frac{y}{x} = Cx$
+\end{example}
+
+\chapter{一阶线性微分方程}
+\label{chap:first_order_linear}
+
+\section{一阶线性齐次方程}
+
+形式：$\frac{dy}{dx} + P(x)y = 0$
+
+解法：分离变量，$\frac{dy}{y} = -P(x)dx$
+
+通解：$y = Ce^{-\int P(x)dx}$
+
+\section{一阶线性非齐次方程}
+
+形式：$\frac{dy}{dx} + P(x)y = Q(x)$
+
+解法：常数变易法
+
+通解：$y = e^{-\int P(x)dx} \left(\int Q(x)e^{\int P(x)dx}dx + C\right)$
+
+\begin{example}
+解方程 $\frac{dy}{dx} + 2xy = x$。
+解：$P(x) = 2x$，$Q(x) = x$
+$\int P(x)dx = \int 2xdx = x^2$
+$y = e^{-x^2} \left(\int x e^{x^2}dx + C\right) = e^{-x^2} \left(\frac{1}{2}e^{x^2} + C\right) = \frac{1}{2} + Ce^{-x^2}$
+\end{example}
+
+\part{高阶线性微分方程}
+
+\chapter{二阶线性齐次方程}
+\label{chap:second_order_homogeneous}
+
+\section{二阶线性齐次方程}
+
+形式：$y'' + P(x)y' + Q(x)y = 0$
+
+定理：若 $y_1$ 和 $y_2$ 是方程的两个线性无关解，则通解为 $y = C_1y_1 + C_2y_2$
+
+\section{常系数二阶线性齐次方程}
+
+形式：$y'' + py' + qy = 0$，其中 $p, q$ 是常数。
+
+解法：解特征方程 $r^2 + pr + q = 0$
+
+\begin{table}[htbp]
+    \centering
+    \caption{常系数二阶线性齐次方程的解}
+    \begin{tabular}{|p{3cm}|p{8cm}|}
+        \hline
+        \textbf{特征根} & \textbf{通解} \\
+        \hline
+        两个不相等实根 $r_1, r_2$ & $y = C_1e^{r_1x} + C_2e^{r_2x}$ \\
+        \hline
+        两个相等实根 $r$ & $y = (C_1 + C_2x)e^{rx}$ \\
+        \hline
+        一对共轭复根 $\alpha \pm i\beta$ & $y = e^{\alpha x}(C_1\cos\beta x + C_2\sin\beta x)$ \\
+        \hline
+    \end{tabular}
+\end{table}
+
+\begin{example}
+解方程 $y'' - 5y' + 6y = 0$。
+解：特征方程 $r^2 - 5r + 6 = 0$，解得 $r_1 = 2$，$r_2 = 3$
+通解：$y = C_1e^{2x} + C_2e^{3x}$
+\end{example}
+
+\chapter{二阶线性非齐次方程}
+\label{chap:second_order_nonhomogeneous}
+
+\section{二阶线性非齐次方程}
+
+形式：$y'' + P(x)y' + Q(x)y = f(x)$
+
+定理：通解 = 对应齐次方程的通解 + 非齐次方程的一个特解
+
+即 $y = Y + y^*$
+
+\section{常系数二阶线性非齐次方程}
+
+形式：$y'' + py' + qy = f(x)$
+
+\subsection{待定系数法}
+
+根据 $f(x)$ 的形式设特解：
+
+\begin{table}[htbp]
+    \centering
+    \caption{待定系数法设特解}
+    \begin{tabular}{|p{4cm}|p{7cm}|}
+        \hline
+        \textbf{$f(x)$ 的形式} & \textbf{特解 $y^*$ 的形式} \\
+        \hline
+        $P_n(x)$（$n$ 次多项式） & $y^* = Q_n(x)$ \\
+        \hline
+        $P_n(x)e^{\alpha x}$ & $y^* = x^k Q_n(x)e^{\alpha x}$ \\
+        \hline
+        $e^{\alpha x}(A\cos\beta x + B\sin\beta x)$ & $y^* = x^k e^{\alpha x}(C\cos\beta x + D\sin\beta x)$ \\
+        \hline
+    \end{tabular}
+\end{table}
+
+其中 $k$ 是 $\alpha$ 作为特征根的重数。
+
+\begin{example}
+解方程 $y'' + y = \sin x$。
+解：齐次方程通解 $Y = C_1\cos x + C_2\sin x$
+$f(x) = \sin x$，$\alpha = 0$，$\beta = 1$，特征根 $\pm i$
+设特解 $y^* = x(A\cos x + B\sin x)$
+代入方程得：$-2A\sin x + 2B\cos x = \sin x$
+比较系数：$A = -\frac{1}{2}$，$B = 0$
+特解：$y^* = -\frac{1}{2}x\cos x$
+通解：$y = C_1\cos x + C_2\sin x - \frac{1}{2}x\cos x$
+\end{example}
+
+\chapter{n阶线性微分方程}
+\label{chap:nth_order_linear}
+
+\section{n阶线性齐次方程}
+
+形式：$y^{(n)} + a_1(x)y^{(n-1)} + \dots + a_n(x)y = 0$
+
+通解：$y = C_1y_1 + C_2y_2 + \dots + C_ny_n$，其中 $y_1, y_2, \dots, y_n$ 是线性无关解。
+
+\section{常系数n阶线性齐次方程}
+
+形式：$y^{(n)} + a_1y^{(n-1)} + \dots + a_ny = 0$
+
+解法：解特征方程 $r^n + a_1r^{n-1} + \dots + a_n = 0$
+
+根据特征根的情况写出通解。
+
+\part{微分方程的应用}
+
+\chapter{微分方程的应用}
+\label{chap:diff_eq_applications}
+
+\section{物理学中的应用}
+
+\begin{itemize}[leftmargin=2cm]
+    \item \textbf{牛顿第二定律}：$F = ma = m\frac{d^2x}{dt^2}$
+    \item \textbf{弹簧振子}：$m\frac{d^2x}{dt^2} + kx = 0$
+    \item \textbf{RC电路}：$RC\frac{dU}{dt} + U = E$
+\end{itemize}
+
+\section{生物学中的应用}
+
+\begin{itemize}[leftmargin=2cm]
+    \item \textbf{人口增长模型}：$\frac{dN}{dt} = rN$（指数增长）
+    \item \textbf{Logistic模型}：$\frac{dN}{dt} = rN\left(1 - \frac{N}{K}\right)$
+\end{itemize}
+
+\section{经济学中的应用}
+
+\begin{itemize}[leftmargin=2cm]
+    \item \textbf{复利问题}：$\frac{dA}{dt} = rA$
+    \item \textbf{供需模型}：描述价格和数量的变化关系
+\end{itemize}
+
+\begin{example}
+一个弹簧振子，质量 $m = 1$ kg，弹性系数 $k = 4$ N/m，求振动方程。
+解：运动方程为 $\frac{d^2x}{dt^2} + 4x = 0$
+特征方程 $r^2 + 4 = 0$，解得 $r = \pm 2i$
+通解：$x = C_1\cos 2t + C_2\sin 2t$
+振动频率为 $\frac{2}{2\pi} = \frac{1}{\pi}$ Hz。
+\end{example}
+
+\backmatter
+
+\end{document}
