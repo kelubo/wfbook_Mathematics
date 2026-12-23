@@ -65,9 +65,12 @@
 % 数学公式支持
 \usepackage{amsmath,amssymb}
 
+% 例题环境
+\newenvironment{example}{\par\medskip\noindent\textbf{例}\quad}{\par\medskip}
+
 \title{\heiti\zihao{0} 线性代数}
 \author{WangFei}
-\date{\today}
+\date{2026年7月27日}
 
 \begin{document}
 
@@ -109,9 +112,49 @@ $$\mathbf{a} = \begin{bmatrix} a_1 \\ a_2 \\ \vdots \\ a_n \end{bmatrix}$$
 
 $$\mathbf{a} + \mathbf{b} = \begin{bmatrix} a_1 + b_1 \\ a_2 + b_2 \\ \vdots \\ a_n + b_n \end{bmatrix}$$
 
+\subsection{负向量与减法}
+
+向量 $\mathbf{a}$ 的负向量为 $-\mathbf{a} = (-1)\mathbf{a} = \begin{bmatrix} -a_1 \\ -a_2 \\ \vdots \\ -a_n \end{bmatrix}$，它与 $\mathbf{a}$ 长度相等、方向相反。
+
+向量减法是加上减向量的负向量：
+
+$$\mathbf{a} - \mathbf{b} = \mathbf{a} + (-\mathbf{b}) = \begin{bmatrix} a_1 - b_1 \\ a_2 - b_2 \\ \vdots \\ a_n - b_n \end{bmatrix}$$
+
+即对应分量逐项相减。
+
 \subsection{数乘}
 
 $$k\mathbf{a} = \begin{bmatrix} ka_1 \\ ka_2 \\ \vdots \\ ka_n \end{bmatrix}$$
+
+\subsection{运算律}
+
+对任意 $n$ 维向量 $\mathbf{a}, \mathbf{b}, \mathbf{c}$ 及实数 $k, l$，有：
+
+\begin{itemize}
+	\item 加法交换律：$\mathbf{a} + \mathbf{b} = \mathbf{b} + \mathbf{a}$
+	\item 加法结合律：$(\mathbf{a} + \mathbf{b}) + \mathbf{c} = \mathbf{a} + (\mathbf{b} + \mathbf{c})$
+	\item 零元与逆元：$\mathbf{a} + \mathbf{0} = \mathbf{a}$，$\mathbf{a} + (-\mathbf{a}) = \mathbf{0}$
+	\item 数乘结合律：$k(l\mathbf{a}) = (kl)\mathbf{a}$
+	\item 分配律：$k(\mathbf{a} + \mathbf{b}) = k\mathbf{a} + k\mathbf{b}$，$(k + l)\mathbf{a} = k\mathbf{a} + l\mathbf{a}$
+\end{itemize}
+
+特别地，$\mathbf{a} - \mathbf{a} = \mathbf{0}$，且 $\mathbf{a} - \mathbf{b} = \mathbf{0}$ 当且仅当 $\mathbf{a} = \mathbf{b}$。
+
+\subsection{加减法的几何意义}
+
+在平面中把向量起点置于原点：
+
+\begin{itemize}
+	\item \textbf{三角形法则}：将 $\mathbf{b}$ 平移，使其起点与 $\mathbf{a}$ 的终点重合，则从 $\mathbf{a}$ 的起点指向 $\mathbf{b}$ 的终点的向量就是 $\mathbf{a} + \mathbf{b}$。
+	\item \textbf{平行四边形法则}：将 $\mathbf{a}, \mathbf{b}$ 移到同一起点，以它们为邻边作平行四边形，从共起点出发的对角线表示 $\mathbf{a} + \mathbf{b}$。
+	\item \textbf{减法}：$\mathbf{a} - \mathbf{b} = \mathbf{a} + (-\mathbf{b})$；当 $\mathbf{a}, \mathbf{b}$ 共起点时，$\mathbf{a} - \mathbf{b}$ 是从 $\mathbf{b}$ 的终点指向 $\mathbf{a}$ 的终点的向量。
+\end{itemize}
+
+\begin{example}
+设 $\mathbf{a} = \begin{bmatrix} 2 \\ 3 \end{bmatrix}$，$\mathbf{b} = \begin{bmatrix} 1 \\ -2 \end{bmatrix}$，求 $\mathbf{a} + \mathbf{b}$ 与 $\mathbf{a} - \mathbf{b}$。
+解：对应分量相加减，得
+$$\mathbf{a} + \mathbf{b} = \begin{bmatrix} 2 + 1 \\ 3 + (-2) \end{bmatrix} = \begin{bmatrix} 3 \\ 1 \end{bmatrix}, \qquad \mathbf{a} - \mathbf{b} = \begin{bmatrix} 2 - 1 \\ 3 - (-2) \end{bmatrix} = \begin{bmatrix} 1 \\ 5 \end{bmatrix}$$
+\end{example}
 
 \section{向量的线性组合}
 
