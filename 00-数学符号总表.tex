@@ -1,0 +1,419 @@
+% =================================================
+% 文件: 00-数学符号总表.tex
+% 章节: 数学知识 - 数学符号总表
+% 版本: v1.0
+% =================================================
+
+\documentclass[12pt,UTF8,openany]{ctexbook}
+
+\usepackage[a4paper,margin=20mm]{geometry}
+\usepackage{amsmath,amssymb,amsfonts,mathtools,mathrsfs}
+\usepackage{tabularx,multirow,booktabs,enumitem,xcolor,array,colortbl}
+\usepackage[colorlinks,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+
+\xeCJKsetup{AutoFallBack=true}
+\setCJKfamilyfont{hei}{SimHei}
+\setCJKfamilyfont{kai}{KaiTi}
+
+\ctexset{
+	part/name= {第,卷},
+	part/number={\chinese{part}},
+	chapter/name={第,章},
+	chapter/number={\arabic{chapter}}
+}
+
+\definecolor{headblue}{RGB}{220,234,247}
+\definecolor{rowalt}{RGB}{246,250,255}
+
+\title{数学符号总表}
+\author{WangFei}
+\date{2026年12月31日}
+
+% 显示 LaTeX 输入命令，如 \cmd{times} 输出 \times
+\newcommand{\cmd}[1]{\texttt{\textbackslash\detokenize{#1}}}
+% 直接显示字面字符
+\newcommand{\lit}[1]{\texttt{\detokenize{#1}}}
+
+% 符号速查表：符号 | 含义 | LaTeX 输入
+\newenvironment{symtab}[1]{%
+	\subsection*{#1}
+	\noindent
+	\tabularx{\textwidth}{>{\centering\arraybackslash}p{26mm}|X|>{\centering\arraybackslash}p{40mm}}
+		\hline
+		\rowcolor{headblue}\textbf{符号} & \textbf{含义与用法} & \textbf{LaTeX 输入} \\
+		\hline
+}{%
+		\hline
+	\endtabularx
+	\vspace{2mm}
+}
+
+\begin{document}
+
+\chapter{数学符号总表}
+
+数学符号是数学语言的字母。按用途可分为\textbf{运算、关系、集合与逻辑、常数、函数、分析、线性代数、几何、概率统计、数论与离散}等几大类；同一符号在不同分支可能含义不同，需结合语境判断。本表给出常用符号、含义及对应的 LaTeX 输入方式，便于查阅与录入。
+
+\section{算术与代数运算}
+
+\begin{symtab}{四则运算与基本符号}
+$+$ & 加号、正号 & \lit{+} \\
+$-$ & 减号、负号 & \lit{-} \\
+$\times$ & 乘号（叉乘、笛卡尔积） & \cmd{times} \\
+$\div$ & 除号 & \cmd{div} \\
+$\cdot$ & 点乘、点积、省略的乘号 & \cmd{cdot} \\
+$\dfrac{a}{b}$ & 分式 & \cmd{frac} \\
+$\pm$ & 正负号（如 $1\pm2$） & \cmd{pm} \\
+$\mp$ & 负正号（与 $\pm$ 配对） & \cmd{mp} \\
+$\sqrt{x}$ & 平方根 & \cmd{sqrt} \\
+$\sqrt[n]{x}$ & $n$ 次方根 & \cmd{sqrt[n]} \\
+$|x|$ & 绝对值、模、基数 & \lit{|} \\
+$\lfloor x\rfloor$ & 下取整（不超过 $x$ 的最大整数） & \cmd{floor} \\
+$\lceil x\rceil$ & 上取整（不小于 $x$ 的最小整数） & \cmd{ceil} \\
+$n!$ & 阶乘（$n!=1\cdot2\cdots n$） & \lit{!} \\
+$\dbinom{n}{k}$ & 组合数（$n$ 选 $k$） & \cmd{binom} \\
+$\%$ & 百分号 & \lit{\%} \\
+$\infty$ & 无穷大 & \cmd{infty} \\
+\end{symtab}
+
+\begin{symtab}{等号及其变体}
+$=$ & 等于 & \lit{=} \\
+$\ne$ & 不等于 & \cmd{ne} \\
+$\approx$ & 约等于、近似 & \cmd{approx} \\
+$\equiv$ & 恒等于、同余于、全等于 & \cmd{equiv} \\
+$\coloneqq$ & 定义为（左边被定义） & \cmd{coloneqq} \\
+$\triangleq$ & 按定义等于 & \cmd{triangleq} \\
+$\doteq$ & 近似定义、约等于 & \cmd{doteq} \\
+$\propto$ & 正比于（$y\propto x$） & \cmd{propto} \\
+\end{symtab}
+
+\section{关系与比较}
+
+\begin{symtab}{大小与等价关系}
+$<$ & 小于 & \lit{<} \\
+$>$ & 大于 & \lit{>} \\
+$\le$ & 小于等于 & \cmd{le} \\
+$\ge$ & 大于等于 & \cmd{ge} \\
+$\ll$ & 远小于 & \cmd{ll} \\
+$\gg$ & 远大于 & \cmd{gg} \\
+$\prec$ & 优先于、小于（偏序） & \cmd{prec} \\
+$\succ$ & 大于（偏序） & \cmd{succ} \\
+$\preceq$ & 小于等于（偏序） & \cmd{preceq} \\
+$\succeq$ & 大于等于（偏序） & \cmd{succeq} \\
+$\sim$ & 等价于、分布于、相似于 & \cmd{sim} \\
+$\simeq$ & 渐近等于、同伦于 & \cmd{simeq} \\
+$\cong$ & 同构于、全等于 & \cmd{cong} \\
+$\asymp$ & 同阶（数量级相当） & \cmd{asymp} \\
+$\mid$ & 整除、条件分隔（如 $P(A\mid B)$） & \cmd{mid} \\
+$\nmid$ & 不整除 & \cmd{nmid} \\
+$\parallel$ & 平行于、范数等价 & \cmd{parallel} \\
+$\nparallel$ & 不平行 & \cmd{nparallel} \\
+$\perp$ & 垂直于、相互独立 & \cmd{perp} \\
+$\vdash$ & 可推导出（语法蕴涵） & \cmd{vdash} \\
+$\models$ & 满足、语义蕴涵 & \cmd{models} \\
+\end{symtab}
+
+\section{集合与逻辑}
+
+\begin{symtab}{集合运算}
+$\in$ & 属于（$x\in A$） & \cmd{in} \\
+$\notin$ & 不属于 & \cmd{notin} \\
+$\ni$ & 含有（$A\ni x$） & \cmd{ni} \\
+$\subseteq$ & 子集（含相等） & \cmd{subseteq} \\
+$\subsetneq$ & 真子集 & \cmd{subsetneq} \\
+$\supseteq$ & 超集（含相等） & \cmd{supseteq} \\
+$\supsetneq$ & 真超集 & \cmd{supsetneq} \\
+$\cup$ & 并集 & \cmd{cup} \\
+$\cap$ & 交集 & \cmd{cap} \\
+$\bigcup$ & 并（对集合族求并） & \cmd{bigcup} \\
+$\bigcap$ & 交（对集合族求交） & \cmd{bigcap} \\
+$\emptyset$、$\varnothing$ & 空集 & \cmd{emptyset}/\cmd{varnothing} \\
+$\complement_A B$ & $B$ 在 $A$ 中的补集 & \cmd{complement} \\
+$\setminus$ & 差集（$A\setminus B$） & \cmd{setminus} \\
+$\triangle$ & 对称差（也表示三角形） & \cmd{triangle} \\
+$\mathcal{P}(A)$ & 幂集（$A$ 的所有子集） & \cmd{mathcal{P}} \\
+$|A|$ & 集合 $A$ 的基数（元素个数） & \lit{|} \\
+\end{symtab}
+
+\begin{symtab}{数理逻辑}
+$\forall$ & 全称量词：对任意 & \cmd{forall} \\
+$\exists$ & 存在量词：存在 & \cmd{exists} \\
+$\nexists$ & 不存在 & \cmd{nexists} \\
+$\land$ & 合取：与、且 & \cmd{land} \\
+$\lor$ & 析取：或 & \cmd{lor} \\
+$\neg$ & 否定：非 & \cmd{neg} \\
+$\Rightarrow$ & 蕴涵：若……则…… & \cmd{Rightarrow} \\
+$\Leftarrow$ & 反向蕴涵 & \cmd{Leftarrow} \\
+$\Leftrightarrow$ & 双向蕴涵、等价 & \cmd{Leftrightarrow} \\
+$\implies$ & 推出（带较宽间距） & \cmd{implies} \\
+$\iff$ & 当且仅当 & \cmd{iff} \\
+$\top$ & 真、重言式 & \cmd{top} \\
+$\bot$ & 假、矛盾 & \cmd{bot} \\
+$\therefore$ & 所以 & \cmd{therefore} \\
+$\because$ & 因为 & \cmd{because} \\
+$\Box$、$\Diamond$ & 模态算子：必然、可能 & \cmd{Box}/\cmd{Diamond} \\
+\end{symtab}
+
+\section{常用数集与常数}
+
+\begin{symtab}{数集与字母表}
+$\mathbb{N}$ & 自然数集（$\{0,1,2,\dots\}$ 或 $\{1,2,\dots\}$） & \cmd{mathbb{N}} \\
+$\mathbb{Z}$ & 整数集 & \cmd{mathbb{Z}} \\
+$\mathbb{Q}$ & 有理数集 & \cmd{mathbb{Q}} \\
+$\mathbb{R}$ & 实数集 & \cmd{mathbb{R}} \\
+$\mathbb{C}$ & 复数集 & \cmd{mathbb{C}} \\
+$\mathbb{H}$ & 四元数集 & \cmd{mathbb{H}} \\
+$\mathbb{F}_p$ & $p$ 元有限域 & \cmd{mathbb{F}} \\
+$\mathbb{Z}_n$ & 模 $n$ 剩余类环 & \cmd{mathbb{Z}_n} \\
+$\mathbb{R}^n$ & $n$ 维实欧氏空间 & \cmd{mathbb{R}^n} \\
+$\Sigma$、$\Sigma^*$ & 字母表、其上的所有字符串 & \cmd{Sigma} \\
+\end{symtab}
+
+\begin{symtab}{数学常数}
+$\pi$ & 圆周率 $\approx 3.14159$ & \cmd{pi} \\
+$e$ & 自然对数的底 $\approx 2.71828$ & \lit{e} \\
+$i$ & 虚数单位，$i^2=-1$ & \lit{i} \\
+$\varphi$ & 黄金比例 $\approx 1.61803$ & \cmd{varphi} \\
+$\tau$ & 圆周常数 $\tau=2\pi\approx 6.28319$ & \cmd{tau} \\
+$\hbar$ & 约化普朗克常数 & \cmd{hbar} \\
+$\aleph_0$ & 可数无穷（阿列夫零） & \cmd{aleph_0} \\
+$\mathfrak{c}$ & 连续统的基数 $2^{\aleph_0}$ & \cmd{mathfrak{c}} \\
+$\infty$ & 无穷 & \cmd{infty} \\
+\end{symtab}
+
+\section{函数与映射}
+
+\begin{symtab}{函数记号}
+$f(x)$ & 函数 $f$ 在 $x$ 处的值 & \lit{f(x)} \\
+$f:A\to B$ & 从 $A$ 到 $B$ 的映射 & \cmd{to} \\
+$x\mapsto f(x)$ & 元素映射（$x$ 映到 $f(x)$） & \cmd{mapsto} \\
+$f\circ g$ & 复合函数 $(f\circ g)(x)=f(g(x))$ & \cmd{circ} \\
+$f^{-1}$ & 反函数（也表示逆矩阵、逆像） & \lit{^{-1}} \\
+$\lim\limits_{x\to a}f(x)$ & 极限 & \cmd{lim} \\
+$\max$、$\min$ & 最大值、最小值 & \cmd{max}/\cmd{min} \\
+$\sup$、$\inf$ & 上确界、下确界 & \cmd{sup}/\cmd{inf} \\
+$\operatorname{arg\,max}$ & 取最大值时的自变量 & \cmd{arg\,max} \\
+$\operatorname{dom}f$ & 定义域 & \cmd{dom} \\
+$\operatorname{ran}f$、$\operatorname{Im}f$ & 值域、像 & \cmd{ran}/\cmd{Im} \\
+$\ker f$ & 核（映射到零的元素集合） & \cmd{ker} \\
+$\operatorname{id}_A$ & 恒等映射 & \cmd{id} \\
+$\chi_A$、$\mathbf{1}_A$ & 集合 $A$ 的指示函数 & \cmd{chi_A}/\cmd{mathbf{1}_A} \\
+\end{symtab}
+
+\begin{symtab}{常见初等函数}
+$\sin x,\ \cos x,\ \tan x$ & 正弦、余弦、正切 & \cmd{sin}/\cmd{cos}/\cmd{tan} \\
+$\cot x,\ \sec x,\ \csc x$ & 余切、正割、余割 & \cmd{cot}/\cmd{sec}/\cmd{csc} \\
+$\arcsin x,\ \arccos x$ & 反三角函数 & \cmd{arcsin} \\
+$\sinh x,\ \cosh x,\ \tanh x$ & 双曲函数 & \cmd{sinh} \\
+$\exp x$ & 指数函数 $e^x$ & \cmd{exp} \\
+$\ln x$、$\log_b x$ & 自然对数、以 $b$ 为底的对数 & \cmd{ln}/\cmd{log} \\
+$\operatorname{sgn}x$ & 符号函数（$-1,0,1$） & \cmd{sgn} \\
+$\operatorname{erf}x$ & 误差函数 & \cmd{erf} \\
+\end{symtab}
+
+\section{微积分与数学分析}
+
+\begin{symtab}{极限、求和与积分}
+$\sum\limits_{i=1}^{n}a_i$ & 有限求和 & \cmd{sum} \\
+$\sum\limits_{i=1}^{\infty}a_i$ & 无穷级数 & \cmd{sum} \\
+$\prod\limits_{i=1}^{n}a_i$ & 连乘 & \cmd{prod} \\
+$\displaystyle\int_a^b f(x)\,\mathrm{d}x$ & 定积分 & \cmd{int} \\
+$\iint_D f\,\mathrm{d}A$ & 二重积分 & \cmd{iint} \\
+$\iiint_\Omega f\,\mathrm{d}V$ & 三重积分 & \cmd{iiint} \\
+$\oint_C f\,\mathrm{d}x$ & 曲线积分、围道积分 & \cmd{oint} \\
+$\partial$ & 偏导数符号、边界算子 & \cmd{partial} \\
+$\nabla$ & 梯度（Nabla、倒三角） & \cmd{nabla} \\
+$\Delta$ & 拉普拉斯算子、增量、差分 & \cmd{Delta} \\
+$\delta$ & 变分、狄拉克 $\delta$ 函数、克罗内克 $\delta$ & \cmd{delta} \\
+$\varepsilon$ & 任意小量（极限定义中的 $\varepsilon$） & \cmd{varepsilon} \\
+$\mathrm{d}x$ & 微分（正体 d） & \cmd{mathrm{d}x} \\
+$\dfrac{\mathrm{d}y}{\mathrm{d}x}$ & 导数 & \cmd{frac} \\
+$\dfrac{\partial f}{\partial x}$ & 偏导数 & \cmd{frac}/\cmd{partial} \\
+$f'$、$f''$、$f^{(n)}$ & 一阶、二阶、$n$ 阶导数 & \lit{'}/\lit{^{(n)}} \\
+$\dot{x}$、$\ddot{x}$ & 对时间的一阶、二阶导数 & \cmd{dot}/\cmd{ddot} \\
+$O(f)$、$o(f)$ & 大 O 同阶、小 o 高阶无穷小 & \cmd{O}/\cmd{o} \\
+$C^k$、$L^p$ & $k$ 阶连续可微函数类、$p$ 次可积空间 & \lit{C^k}/\lit{L^p} \\
+\end{symtab}
+
+\section{线性代数与张量}
+
+\begin{symtab}{向量、矩阵与算子}
+$\mathbf{a}$、$\vec{a}$ & 向量（粗体或箭头记号） & \cmd{mathbf}/\cmd{vec} \\
+$\overrightarrow{AB}$ & 从 $A$ 指向 $B$ 的有向线段/向量 & \cmd{overrightarrow} \\
+$\|\mathbf{v}\|$ & 向量范数（长度） & \cmd{lVert}/\cmd{rVert} \\
+$\langle\mathbf{u},\mathbf{v}\rangle$ & 内积 & \cmd{langle}/\cmd{rangle} \\
+$A^{\mathsf{T}}$ & 矩阵转置 & \lit{^{\mathsf{T}}} \\
+$A^{-1}$ & 逆矩阵 & \lit{^{-1}} \\
+$A^{*}$、$A^{\dagger}$ & 共轭转置、伴随矩阵 & \lit{^{*}}/\lit{^{\dagger}} \\
+$\det A$、$|A|$ & 行列式 & \cmd{det} \\
+$\operatorname{tr}A$ & 矩阵的迹 & \cmd{tr} \\
+$\operatorname{rank}A$、$\dim V$ & 秩、维数 & \cmd{rank}/\cmd{dim} \\
+$I$、$O$ & 单位矩阵、零矩阵 & \cmd{I}/\cmd{O} \\
+$\lambda$ & 特征值 & \cmd{lambda} \\
+$\delta_{ij}$ & 克罗内克符号（$i=j$ 时为 1） & \cmd{delta_{ij}} \\
+$\operatorname{span}S$ & 由集合 $S$ 张成的线性空间 & \cmd{span} \\
+$\mathcal{L}(V,W)$ & 从 $V$ 到 $W$ 的线性映射空间 & \cmd{L} \\
+$\otimes$、$\bigotimes$ & 张量积、直积 & \cmd{otimes}/\cmd{bigotimes} \\
+$\oplus$、$\bigoplus$ & 直和 & \cmd{oplus}/\cmd{bigoplus} \\
+$\odot$ & 逐元素乘（Hadamard 积） & \cmd{odot} \\
+\end{symtab}
+
+\section{几何与三角}
+
+\begin{symtab}{几何记号}
+$\angle ABC$ & 以 $B$ 为顶点的角 & \cmd{angle} \\
+$\triangle ABC$ & 三角形 & \cmd{triangle} \\
+$\square ABCD$ & 四边形、正方形 & \cmd{square} \\
+$\odot O$ & 以 $O$ 为圆心的圆 & \cmd{odot} \\
+$\overset{\frown}{AB}$ & 弧 $AB$ & \cmd{frown} \\
+$\overline{AB}$ & 线段 $AB$ & \cmd{overline} \\
+$\overrightarrow{AB}$ & 有向线段、射线 $AB$ & \cmd{overrightarrow} \\
+$30^\circ$、$15'$、$10''$ & 度、分、秒 & \lit{^\circ}/\lit{'}/\lit{''} \\
+$\perp$、$\parallel$ & 垂直、平行 & \cmd{perp}/\cmd{parallel} \\
+$\cong$、$\sim$ & 全等、相似 & \cmd{cong}/\cmd{sim} \\
+$\theta$、$\alpha$、$\beta$ & 角的大小常用希腊字母 & \cmd{theta}/\cmd{alpha} \\
+$\pi$ & 半圆所对圆心角（$180^\circ$） & \cmd{pi} \\
+\end{symtab}
+
+\section{概率论与统计学}
+
+\begin{symtab}{概率与统计记号}
+$\mathbb{P}(A)$ & 事件 $A$ 的概率 & \cmd{mathbb{P}} \\
+$\mathbb{P}(A\mid B)$ & 条件概率（给定 $B$ 下 $A$ 的概率） & \cmd{mid} \\
+$X\sim N(\mu,\sigma^2)$ & 随机变量 $X$ 服从某分布 & \cmd{sim} \\
+$\mathbb{E}[X]$ & 数学期望 & \cmd{mathbb{E}} \\
+$\operatorname{Var}(X)$、$\sigma^2$ & 方差 & \cmd{Var} \\
+$\operatorname{Cov}(X,Y)$ & 协方差 & \cmd{Cov} \\
+$\rho_{XY}$ & 相关系数 & \cmd{rho} \\
+$\mu$、$\sigma$ & 总体均值、标准差 & \cmd{mu}/\cmd{sigma} \\
+$\bar{X}$、$S^2$ & 样本均值、样本方差 & \cmd{bar}/\lit{S^2} \\
+$\hat{\theta}$ & 参数 $\theta$ 的估计量 & \cmd{hat} \\
+$F_X(x)$、$f_X(x)$ & 分布函数、密度（质量）函数 & \lit{F_X(x)}/\lit{f_X(x)} \\
+$\Phi(x)$ & 标准正态分布函数 & \cmd{Phi} \\
+$\chi^2$、$t$、$F$ & 卡方、$t$、$F$ 分布 & \cmd{chi^2} \\
+$\perp$ & 独立（如 $X\perp Y$） & \cmd{perp} \\
+$\overset{\text{i.i.d.}}{\sim}$ & 独立同分布 & \lit{\overset{\text{i.i.d.}}{\sim}} \\
+\end{symtab}
+
+\section{数论与离散数学}
+
+\begin{symtab}{数论与组合}
+$a\mid b$、$a\nmid b$ & $a$ 整除 $b$、$a$ 不整除 $b$ & \cmd{mid}/\cmd{nmid} \\
+$\gcd(a,b)$ & 最大公约数 & \cmd{gcd} \\
+$\operatorname{lcm}(a,b)$ & 最小公倍数 & \cmd{lcm} \\
+$a\equiv b\pmod{n}$ & $a$ 与 $b$ 模 $n$ 同余 & \cmd{equiv}/\cmd{pmod} \\
+$a\bmod n$ & $a$ 除以 $n$ 的余数 & \cmd{bmod} \\
+$\varphi(n)$ & 欧拉函数（互素个数） & \cmd{varphi} \\
+$\mu(n)$、$\sigma(n)$、$\tau(n)$ & 莫比乌斯函数、因数和、因数个数 & \cmd{mu}/\cmd{sigma}/\cmd{tau} \\
+$\dbinom{n}{k}$ & 组合数 & \cmd{binom} \\
+$P(n,k)$、$A_n^k$ & 排列数 & \lit{P(n,k)} \\
+$\lfloor n/2\rfloor$、$\lceil n/2\rceil$ & 整数除法中的下取整、上取整 & \cmd{floor}/\cmd{ceil} \\
+$\oplus$ & 异或（XOR）、直和 & \cmd{oplus} \\
+$\neg,\ \land,\ \lor,\ \Rightarrow$ & 逻辑非、与、或、蕴涵 & \cmd{neg}/\cmd{land}/\cmd{lor} \\
+\end{symtab}
+
+\section{希腊字母}
+
+希腊字母是数学中使用最多的外来字母，大写多用于集合、算子与求和，小写多用于变量、角度与常数。
+
+\begin{symtab}{24 个希腊字母（大写 / 小写 / 名称 / 输入）}
+$A\ /\ \alpha$ & alpha（阿尔法）：角、系数、显著性水平 & \cmd{alpha} \\
+$B\ /\ \beta$ & beta（贝塔）：回归系数、第二类错误 & \cmd{beta} \\
+$\Gamma\ /\ \gamma$ & gamma（伽马）：伽马函数、洛伦兹因子 & \cmd{gamma}/\cmd{Gamma} \\
+$\Delta\ /\ \delta$ & delta（德尔塔）：增量、判别式、变分 & \cmd{Delta}/\cmd{delta} \\
+$E\ /\ \varepsilon,\ \epsilon$ & epsilon（艾普西隆）：任意小量、介电常数 & \cmd{varepsilon}/\cmd{epsilon} \\
+$Z\ /\ \zeta$ & zeta（泽塔）：黎曼 $\zeta$ 函数 & \cmd{zeta} \\
+$E\ /\ \eta$ & eta（伊塔）：效率、损耗系数 & \cmd{eta} \\
+$\Theta\ /\ \theta$ & theta（西塔）：角度、参数 & \cmd{Theta}/\cmd{theta} \\
+$I\ /\ \iota$ & iota（约塔）：单位向量、包含映射 & \cmd{iota} \\
+$K\ /\ \kappa$ & kappa（卡帕）：曲率、条件数 & \cmd{kappa} \\
+$\Lambda\ /\ \lambda$ & lambda（拉姆达）：特征值、波长 & \cmd{Lambda}/\cmd{lambda} \\
+$M\ /\ \mu$ & mu（缪）：均值、磁导率、测度 & \cmd{mu} \\
+$N\ /\ \nu$ & nu（纽）：频率、自由度 & \cmd{nu} \\
+$\Xi\ /\ \xi$ & xi（克西）：随机变量、阻尼比 & \cmd{Xi}/\cmd{xi} \\
+$O\ /\ o$ & omicron（奥米克戎）：与拉丁字母 o 同形，无专用命令 & \lit{o} \\
+$\Pi\ /\ \pi$ & pi（派）：圆周率、连乘、投影 & \cmd{Pi}/\cmd{pi} \\
+$P\ /\ \rho,\ \varrho$ & rho（柔）：密度、相关系数、电阻率 & \cmd{rho}/\cmd{varrho} \\
+$\Sigma\ /\ \sigma,\ \varsigma$ & sigma（西格玛）：求和、标准差、协方差 & \cmd{Sigma}/\cmd{sigma}/\cmd{varsigma} \\
+$T\ /\ \tau$ & tau（陶）：时间常数、$\tau=2\pi$ & \cmd{tau} \\
+$\Upsilon\ /\ \upsilon$ & upsilon（宇普西隆）：较少使用 & \cmd{Upsilon}/\cmd{upsilon} \\
+$\Phi\ /\ \phi,\ \varphi$ & phi（斐）：黄金比例、电势、标准正态 CDF & \cmd{Phi}/\cmd{phi}/\cmd{varphi} \\
+$X\ /\ \chi$ & chi（卡）：卡方分布、特征标 & \cmd{chi} \\
+$\Psi\ /\ \psi$ & psi（普西）：波函数 & \cmd{Psi}/\cmd{psi} \\
+$\Omega\ /\ \omega$ & omega（欧米伽）：角频率、样本空间、欧姆 & \cmd{Omega}/\cmd{omega} \\
+\end{symtab}
+
+\begin{symtab}{常用希腊字母变体}
+$\vartheta$ & theta 的手写体变体 & \cmd{vartheta} \\
+$\varpi$ & pi 的手写体变体 & \cmd{varpi} \\
+$\varkappa$ & kappa 的手写体变体 & \cmd{varkappa} \\
+$\digamma$ & digamma（第 6 个古字母，双伽马函数） & \cmd{digamma} \\
+\end{symtab}
+
+\section{括号、箭头与重音}
+
+\begin{symtab}{括号与定界符}
+$(x)$ & 圆括号：分组、开区间 & \lit{(} \\
+$[x]$ & 方括号：闭区间、矩阵 & \lit{[} \\
+$\{x\}$ & 花括号：集合 & \lit{\{} \\
+$\langle x\rangle$ & 尖括号：内积、期望、序列 & \cmd{langle}/\cmd{rangle} \\
+$\lfloor x\rfloor$、$\lceil x\rceil$ & 下取整、上取整 & \cmd{floor}/\cmd{ceil} \\
+$\lvert x\rvert$、$\|x\|$ & 绝对值、范数 & \cmd{lvert}/\cmd{lVert} \\
+$\left(\ \dfrac{a}{b}\right)$ & 自动伸缩括号 & \cmd{left}/\cmd{right} \\
+\end{symtab}
+
+\begin{symtab}{箭头}
+$\to$、$\longrightarrow$ & 趋于、映射到、蕴涵方向 & \cmd{to}/\cmd{longrightarrow} \\
+$\mapsto$ & 元素对应关系 & \cmd{mapsto} \\
+$\Rightarrow$、$\Leftrightarrow$ & 推出、等价 & \cmd{Rightarrow}/\cmd{Leftrightarrow} \\
+$\leftrightarrow$ & 双向对应、若且唯若 & \cmd{leftrightarrow} \\
+$\hookrightarrow$ & 嵌入（单射） & \cmd{hookrightarrow} \\
+$\twoheadrightarrow$ & 满射 & \cmd{twoheadrightarrow} \\
+$\leadsto$ & 推导出、弱收敛 & \cmd{leadsto} \\
+$\uparrow$、$\downarrow$ & 上升、下降、趋近 & \cmd{uparrow}/\cmd{downarrow} \\
+$\nearrow$、$\searrow$ & 单调递增、单调递减 & \cmd{nearrow}/\cmd{searrow} \\
+\end{symtab}
+
+\begin{symtab}{重音与上下标装饰}
+$\hat{a}$、$\widehat{ab}$ & 估计值、单位向量、傅里叶变换 & \cmd{hat}/\cmd{widehat} \\
+$\bar{a}$、$\overline{AB}$ & 均值、共轭、闭包、线段 & \cmd{bar}/\cmd{overline} \\
+$\tilde{a}$、$\widetilde{ab}$ & 估计值、变换后的量 & \cmd{tilde}/\cmd{widetilde} \\
+$\vec{a}$、$\dot{a}$、$\ddot{a}$ & 向量、一阶导数、二阶导数 & \cmd{vec}/\cmd{dot}/\cmd{ddot} \\
+$\overbrace{a+b+c}$ & 上花括号（标注说明） & \cmd{overbrace} \\
+$\underbrace{a+b+c}$ & 下花括号（标注说明） & \cmd{underbrace} \\
+$x_i$、$x^{(n)}$、$x^{\mathsf{T}}$ & 下标、上标、转置 & \lit{_}/\lit{^} \\
+\end{symtab}
+
+\section{易混符号辨析}
+
+\begin{symtab}{形近或义近符号}
+$\in$ 与 $\ni$ & 前者「元素属于集合」，后者「集合含有元素」，方向相反 & $x\in A \iff A\ni x$ \\
+$\subset$ 与 $\subseteq$ & 前者在部分教材表示真子集，后者一定含相等；为免歧义可写 $\subsetneq$ & $\subsetneq$ 明确真包含 \\
+$\emptyset$ 与 $\{\emptyset\}$ & 前者是空集（0 个元素），后者是含一个元素的集合 & 基数分别为 $0$ 与 $1$ \\
+$\approx$、$\cong$、$\simeq$、$\sim$ & 近似、同构/全等、渐近等价、相似/同分布/等价关系 & 依语境区分 \\
+$\mid$、$\parallel$、$\|\cdot\|$ & 整除或条件分隔、平行、范数 & \cmd{mid}/\cmd{parallel}/\cmd{lVert} \\
+$\to$、$\Rightarrow$、$\iff$、$\mapsto$ & 函数趋于、命题推出、当且仅当、元素映射 & 函数与逻辑勿混用 \\
+$\partial$、$\mathrm{d}$、$\delta$ & 偏微分、全微分、变分/微小增量 & \cmd{partial}/\cmd{d}/\cmd{delta} \\
+$A^{-1}$、$A^{\mathsf{T}}$、$A^{*}$ & 逆矩阵、转置、共轭转置 & \lit{^{-1}}/\lit{^{\mathsf{T}}}/\lit{^{*}} \\
+$\perp$ & 几何中表示垂直，概率中表示独立，依语境判断 & \cmd{perp} \\
+\end{symtab}
+
+\section{Unicode 中的数学符号}
+
+在现代文本与网页中，数学符号以 Unicode 编码保存。主要的数学相关区块如下（依据 Unicode 标准字符表）：
+
+\begin{symtab}{Unicode 数学区块}
+U+0370--U+03FF & Greek and Coptic：希腊字母 & 含 $\alpha,\pi,\Omega$ 等 \\
+U+2100--U+214F & Letterlike Symbols：字母式符号 & 含 $\mathbb{N},\mathbb{R},\hbar,\aleph$ 等 \\
+U+2190--U+21FF & Arrows：箭头 & 含 $\to,\Rightarrow,\mapsto$ 等 \\
+U+2200--U+22FF & Mathematical Operators：数学运算符（核心区块） & 含 $\forall,\partial,\sum,\in,\perp$ 等 \\
+U+25A0--U+25FF & Geometric Shapes：几何形状 & 含 $\triangle,\square,\blacksquare$ 等 \\
+U+27C0--U+27EF & Miscellaneous Mathematical Symbols-A & 各类杂项运算符 \\
+U+2980--U+29FF & Miscellaneous Mathematical Symbols-B & 大运算符、括号变体 \\
+U+2A00--U+2AFF & Supplementary Mathematical Operators & 补充运算符 \\
+U+1D400--U+1D7FF & Mathematical Alphanumeric Symbols & 粗体、斜体、花体、双线体等数学字母 \\
+\end{symtab}
+
+说明：Unicode 收录的是\textbf{字符}，而 LaTeX 命令表达的是\textbf{排版结构}。例如 $\sum\limits_{i=1}^{n}$ 在 Unicode 中只能拆成「求和号 + 上下标」多个字符，用 LaTeX 才能完整表达上下限的布局。因此书写数学文档时仍以 LaTeX 命令为主。
+
+\end{document}
